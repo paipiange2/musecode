@@ -1,49 +1,31 @@
-name: "⚑ Report Muse invite code feedback"
-description: "Legacy/manual report only. For a listed code, comment on its existing linked Issue instead."
+name: "⚑ 反馈邀请码状态"
+description: "反馈某个邀请码是否可用或已用完。"
 title: "[Code feedback] "
 body:
-  - type: markdown
-    attributes:
-      value: |
-        For a published code, use its existing GitHub Issue from the Muse Invite Hub detail page to avoid duplicate reports. Use this legacy form only when you cannot identify the existing thread. Select the platform shown on the existing invite listing, not the platform of your own account. For example, GitHub @alex, Threads @alex, X @alex and Facebook @alex are separate accounts. The code identifies the listing and the platform must match it. Do not include credentials, private account details or sensitive screenshots. Reports are community feedback, not official global validation.
   - type: input
     id: invite_code
     attributes:
-      label: Invite code
-      description: "Exactly 6 letters (A–Z) or digits (0–9), without hyphens. Case is normalized."
-      placeholder: "DPNIHH"
-    validations:
-      required: true
-  - type: dropdown
-    id: listing_platform
-    attributes:
-      label: Listing platform
-      description: "Select the platform shown on the invite card. Handles are platform-specific. GitHub cannot preselect this dropdown from a link."
-      options:
-        - GitHub
-        - Threads
-        - X (Twitter)
-        - Facebook
-        - Telegram
+      label: 邀请码
+      description: "6 位字母或数字（A–Z、0–9）。"
+      placeholder: "ABC123"
     validations:
       required: true
   - type: dropdown
     id: reason
     attributes:
-      label: What happened?
+      label: 兑换结果
       options:
-        - Muse accepted the code (worked for me)
-        - Muse did not accept the code
-        - Muse says it is used or exhausted
-        - I could not find the redeem option
-        - Duplicate listing
-        - Other
+        - 可用（已成功兑换）
+        - 无法兑换 / 提示无效
+        - 提示已用完
+        - 重复收录
+        - 其他反馈
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: Additional details (optional)
-      description: "Non-sensitive error text and the date of your attempt may help."
+      label: 补充说明（可选）
+      description: "可填写尝试日期与具体提示信息，切勿包含个人隐私。"
     validations:
       required: false

@@ -22,31 +22,31 @@
   // Label placement only, NOT evidence of rollout. Rollout data stays in the
   // source-linked HTML list shared with the homepage editorial checks.
   const markers = {
-    US: { longitude: -99, latitude: 38, label: "United States", dx: 15, dy: -10 },
-    CA: { longitude: -108, latitude: 57, label: "Canada", dx: 15, dy: -10 },
-    JP: { longitude: 138, latitude: 36, label: "Japan", dx: -17, dy: -10, anchor: "end" },
-    KR: { longitude: 127.8, latitude: 36.5, label: "South Korea", dx: -16, dy: -14, anchor: "end" },
-    NZ: { longitude: 173, latitude: -41, label: "New Zealand", dx: -16, dy: 18, anchor: "end" },
-    HK: { longitude: 114.17, latitude: 22.32, label: "Hong Kong", dx: -16, dy: -12, anchor: "end" },
-    TW: { longitude: 120.95, latitude: 23.7, label: "Taiwan", dx: 14, dy: 18 },
-    SG: { longitude: 103.82, latitude: 1.35, label: "Singapore", dx: 15, dy: -10 },
-    MX: { longitude: -102, latitude: 24, label: "Mexico", dx: 15, dy: 20 },
-    AU: { longitude: 134, latitude: -25, label: "Australia", dx: -15, dy: 20, anchor: "end" },
-    BR: { longitude: -52, latitude: -12, label: "Brazil", dx: 15, dy: -10 },
-    GB: { longitude: -2.5, latitude: 54, label: "United Kingdom", dx: -12, dy: -10, anchor: "end" },
-    CH: { longitude: 8.2, latitude: 46.8, label: "Switzerland", dx: -15, dy: 22, anchor: "end" },
-    NO: { longitude: 10.5, latitude: 62, label: "Norway", dx: 10, dy: -12 },
-    IS: { longitude: -19, latitude: 65, label: "Iceland", dx: -12, dy: -10, anchor: "end" },
-    LI: { longitude: 9.55, latitude: 47.16, label: "Liechtenstein", dx: 15, dy: -22 },
-    AE: { longitude: 54.4, latitude: 24.4, label: "United Arab Emirates", dx: 15, dy: 18 },
-    SA: { longitude: 45, latitude: 24, label: "Saudi Arabia", dx: -18, dy: 18, anchor: "end" },
-    QA: { longitude: 51.2, latitude: 25.3, label: "Qatar", dx: 10, dy: -26 },
-    KW: { longitude: 47.5, latitude: 29.3, label: "Kuwait", dx: -12, dy: -12, anchor: "end" },
-    OM: { longitude: 57, latitude: 20, label: "Oman", dx: 17, dy: 14 },
-    BH: { longitude: 50.55, latitude: 26, label: "Bahrain", dx: 13, dy: -12 },
-    IL: { longitude: 35, latitude: 31.5, label: "Israel", dx: -12, dy: -8, anchor: "end" },
-    IN: { longitude: 79, latitude: 22, label: "India", dx: 12, dy: 12 },
-    EU: { longitude: 16, latitude: 49, label: "European Union", dx: 15, dy: 15 }
+    US: { longitude: -99, latitude: 38, label: "美国", dx: 15, dy: -10 },
+    CA: { longitude: -108, latitude: 57, label: "加拿大", dx: 15, dy: -10 },
+    JP: { longitude: 138, latitude: 36, label: "日本", dx: -17, dy: -10, anchor: "end" },
+    KR: { longitude: 127.8, latitude: 36.5, label: "韩国", dx: -16, dy: -14, anchor: "end" },
+    NZ: { longitude: 173, latitude: -41, label: "新西兰", dx: -16, dy: 18, anchor: "end" },
+    HK: { longitude: 114.17, latitude: 22.32, label: "香港", dx: -16, dy: -12, anchor: "end" },
+    TW: { longitude: 120.95, latitude: 23.7, label: "台湾", dx: 14, dy: 18 },
+    SG: { longitude: 103.82, latitude: 1.35, label: "新加坡", dx: 15, dy: -10 },
+    MX: { longitude: -102, latitude: 24, label: "墨西哥", dx: 15, dy: 20 },
+    AU: { longitude: 134, latitude: -25, label: "澳大利亚", dx: -15, dy: 20, anchor: "end" },
+    BR: { longitude: -52, latitude: -12, label: "巴西", dx: 15, dy: -10 },
+    GB: { longitude: -2.5, latitude: 54, label: "英国", dx: -12, dy: -10, anchor: "end" },
+    CH: { longitude: 8.2, latitude: 46.8, label: "瑞士", dx: -15, dy: 22, anchor: "end" },
+    NO: { longitude: 10.5, latitude: 62, label: "挪威", dx: 10, dy: -12 },
+    IS: { longitude: -19, latitude: 65, label: "冰岛", dx: -12, dy: -10, anchor: "end" },
+    LI: { longitude: 9.55, latitude: 47.16, label: "列支敦士登", dx: 15, dy: -22 },
+    AE: { longitude: 54.4, latitude: 24.4, label: "阿联酋", dx: 15, dy: 18 },
+    SA: { longitude: 45, latitude: 24, label: "沙特", dx: -18, dy: 18, anchor: "end" },
+    QA: { longitude: 51.2, latitude: 25.3, label: "卡塔尔", dx: 10, dy: -26 },
+    KW: { longitude: 47.5, latitude: 29.3, label: "科威特", dx: -12, dy: -12, anchor: "end" },
+    OM: { longitude: 57, latitude: 20, label: "阿曼", dx: 17, dy: 14 },
+    BH: { longitude: 50.55, latitude: 26, label: "巴林", dx: 13, dy: -12 },
+    IL: { longitude: 35, latitude: 31.5, label: "以色列", dx: -12, dy: -8, anchor: "end" },
+    IN: { longitude: 79, latitude: 22, label: "印度", dx: 12, dy: 12 },
+    EU: { longitude: 16, latitude: 49, label: "欧盟", dx: 15, dy: 15 }
   };
   const views = {
     world: "0 0 1000 500",
@@ -95,8 +95,8 @@
     set("inspector-code", code);
     set("inspector-name", name);
     set("inspector-date", date);
-    set("inspector-status-text", reportedMarkets.has(code) ? "Press-reported rollout" : "Verified rollout");
-    set("inspector-detail", detail || "Source-linked rollout evidence. Individual account eligibility may vary.");
+    set("inspector-status-text", reportedMarkets.has(code) ? "媒体报道开放" : "官方已确认开放");
+    set("inspector-detail", detail || "已附官方上线公告来源，具体账号资格以官方为准。");
     const badge = document.getElementById("inspector-status");
     badge?.classList.toggle("is-reported", reportedMarkets.has(code));
     const image = document.getElementById("inspector-flag");
@@ -118,7 +118,7 @@
       if (visible) count += 1;
     }
     if (euSection) euSection.hidden = markets.get("EU")?.hidden === true;
-    if (searchCount) searchCount.textContent = count + " of " + cards.length + " entries";
+    if (searchCount) searchCount.textContent = "匹配 " + count + " / " + cards.length + " 条记录";
     if (searchEmpty) searchEmpty.hidden = count !== 0;
     return count;
   }
@@ -310,7 +310,7 @@
       if (mapInstruction) mapInstruction.hidden = false;
       setViewport(viewport);
     } catch {
-      status.textContent = "The map could not load. The country listings and sources are still listed below.";
+      status.textContent = "地图底图加载失败，下方支持地区列表仍可正常浏览。";
     }
   }
   buildGraticule();

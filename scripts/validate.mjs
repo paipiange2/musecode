@@ -76,7 +76,7 @@ export function validateCatalog(data) {
     if (!statuses.has(item.status)) errors.push(at + ": invalid community status.");
     if (item.featured !== undefined && typeof item.featured !== "boolean") errors.push(at + ": featured must be a boolean.");
     if (item.ownerConfirmed !== undefined && typeof item.ownerConfirmed !== "boolean") errors.push(at + ": ownerConfirmed must be a boolean.");
-    if (item.ownerConfirmed === true && (item.submittedBy !== "hoangsvit")) errors.push(at + ": only an ePlus.DEV owner code may be ownerConfirmed.");
+    if (item.ownerConfirmed === true && !["hoangsvit", "paipiange2"].includes(item.submittedBy)) errors.push(at + ": only a project owner code may be ownerConfirmed.");
     if (item.featured === true) {
       featuredCount += 1;
       if (item.status !== "unverified" && item.status !== "reported-working") errors.push(at + ": do not feature a code reported not working.");
@@ -145,7 +145,9 @@ export function validateCatalog(data) {
         }
         if (url.hostname.toLowerCase() === "github.com") {
           const parts = url.pathname.split("/").filter(Boolean);
-          if (parts.length >= 2 && (parts[0].toLowerCase() !== "eplus-dev" || parts[1].toLowerCase() !== "muse-invite-hub")) {
+          const allowedRepo = (parts[0].toLowerCase() === "eplus-dev" && parts[1].toLowerCase() === "muse-invite-hub") ||
+            (parts[0].toLowerCase() === "paipiange2" && parts[1].toLowerCase() === "musecode");
+          if (parts.length >= 2 && !allowedRepo) {
             errors.push(at + ": sourceUrl cannot point to an unrelated GitHub repository.");
           }
         }

@@ -2,12 +2,11 @@
   "use strict";
   const features = window.MuseDirectoryFeatures;
   if (!features) throw Error("Missing directory helpers");
-  // Must match MAX_INVITES_PER_CODE in scripts/invite-quota-policy.mjs.
   const MAX_INVITES_PER_CODE = 30;
   const STATUS = {
-    "reported-working": { label: "Reported working", description: "A community member reported this code worked; not verified by Muse." },
-    "unverified": { label: "Unverified", description: "Shared by the community; no confirmed redemption feedback." },
-    "reported-not-working": { label: "Reported not working", description: "A community member reported a redemption problem." }
+    "reported-working": { label: "社区反馈可用", description: "社区成员反馈该码可用，非 Muse 官方实时核验。" },
+    "unverified": { label: "待验证", description: "社区分享收录，尚未确认兑换反馈。" },
+    "reported-not-working": { label: "社区反馈失效", description: "社区成员反馈兑换异常或失效。" }
   };
   const grid = document.getElementById("code-grid");
   const searchInput = document.getElementById("code-search");
@@ -32,29 +31,33 @@
   const validPageSize = value => PAGE_SIZES.find(size => value === size || value === String(size)) ?? DEFAULT_PAGE_SIZE;
   let pageSize = DEFAULT_PAGE_SIZE;
   let displayLimit = pageSize;
+  let remoteCodes = [];
   let codes = [];
   let loadFailed = false;
   let codeIssueMap = {};
   let feedbackCounts = null;
   let quotaUpdateBaselines = {};
+
+  function mergeUserAndRemoteCodes() {
+    const localList = features.loadUserCodes(window.localStorage);
+    const localSet = new Set(localList.map(item => item.code));
+    codes = [...localList, ...remoteCodes.filter(item => !localSet.has(item.code))];
+  }
+
   function feedbackIssue(code, outcome = "other") {
-    const item = codes.find(entry => entry.code === code);
-    const number = features.issueNumberFor(codeIssueMap, code) ??
-      (Number.isSafeInteger(item?.feedbackIssueNumber) ? item.feedbackIssueNumber : null);
+    const number = features.issueNumberFor(codeIssueMap, code);
     return features.quickFeedbackUrl(code, outcome, number);
   }
   function prepareFeedback(event, item, outcome) {
-    const number = features.issueNumberFor(codeIssueMap, item.code) ??
-      (Number.isSafeInteger(item.feedbackIssueNumber) ? item.feedbackIssueNumber : null);
+    const number = features.issueNumberFor(codeIssueMap, item.code);
     if (features.openFeedbackDialog(item.code, outcome, number, event.currentTarget)) {
-      event.preventDefault(); // Keep plain GitHub links as no-JS fallbacks.
+      event.preventDefault();
     }
   }
   function readSavedCodes() {
     try {
       return new Set(features.parseSaved(window.localStorage.getItem(features.STORAGE_KEY)));
     } catch {
-      // Private browsing and blocked storage should not break the directory.
       return new Set();
     }
   }
@@ -77,11 +80,10 @@
     if (!button || button.getAttribute("aria-disabled") === "true") return;
     button.dataset.copied = String(copied);
     button.dataset.tooltip = copied
-      ? "Copied on this device. Click to copy again; this does not confirm Muse redemption."
-      : "Copy this code. Copying does not redeem it in Muse.";
-    button.setAttribute("aria-label",
-      (copied ? "Copy again Muse invite code " : "Copy Muse invite code ") + code);
-    const label = copied ? " Copied" : " Copy code";
+      ? "已在本机复制过，可再次点击复制。复制不代表已完成 Muse 兑换。"
+      : "一键复制此邀请码，复制不会消耗官方名额。";
+    button.setAttribute("aria-label", (copied ? "再次复制邀请码 " : "复制邀请码 ") + code);
+    const label = copied ? " 已复制" : " 复制邀请码";
     button.replaceChildren(icon(copied ? "fa-solid fa-check" : "fa-regular fa-copy"),
       document.createTextNode(label));
   }
@@ -93,11 +95,10 @@
     const code = button.dataset.code;
     const saved = savedCodes.has(code);
     button.setAttribute("aria-pressed", String(saved));
-    button.setAttribute("aria-label",
-      (saved ? "Remove saved Muse invite code " : "Save Muse invite code ") + code);
-    button.dataset.tooltip = saved ?
-      "Remove this bookmark from this browser." :
-      "Save this code on this device. No login or cloud sync.";
+    button.setAttribute("aria-label", (saved ? "取消收藏邀请码 " : "收藏邀请码 ") + code);
+    button.dataset.tooltip = saved
+      ? "从当前浏览器收藏夹移除。"
+      : "收藏到当前浏览器（本地保存，无需登录）。";
     features.enableTooltips()?.refresh();
     button.replaceChildren(icon(saved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"));
   }
@@ -109,23 +110,18 @@
     if (savedCodes.has(code)) savedCodes.delete(code);
     else if (savedCodes.size < features.MAX_SAVED) savedCodes.add(code);
     else {
-      announcer.textContent = "Saved code limit reached.";
+      announcer.textContent = "已达到最大收藏数量上限。";
       return;
     }
-    let persisted = true;
     try {
       window.localStorage.setItem(features.STORAGE_KEY, JSON.stringify([...savedCodes]));
-    } catch {
-      persisted = false;
-    }
+    } catch {}
     syncSavedUi();
     if (sourceFilter === "saved") {
       render(true);
       savedFilter.focus();
     }
-    announcer.textContent = code + (savedCodes.has(code) ?
-      " saved on this device." : " removed from saved codes.") +
-      (persisted ? "" : " Storage is unavailable; changes last only for this tab.");
+    announcer.textContent = code + (savedCodes.has(code) ? " 已收藏。" : " 已取消收藏。");
   }
 
   function el(tag, className, text) {
@@ -140,52 +136,53 @@
     return node;
   }
   function formatDate(date) {
-    if (!date) return "Date unknown";
+    if (!date) return "日期未知";
     const parsed = new Date(date + "T00:00:00Z");
-    if (Number.isNaN(parsed.getTime())) return "Date unknown";
-    return parsed.toLocaleDateString("en-US", {
+    if (Number.isNaN(parsed.getTime())) return "日期未知";
+    return parsed.toLocaleDateString("zh-CN", {
       year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
     });
   }
   function reportedRemaining(item) {
     if (!item) return null;
-    const projection=item.quotaDisplay;
+    const projection = item.quotaDisplay;
     if (projection && Number.isSafeInteger(projection.capacity) &&
-        projection.capacity>=1 && projection.capacity<=MAX_INVITES_PER_CODE &&
+        projection.capacity >= 1 && projection.capacity <= MAX_INVITES_PER_CODE &&
         Number.isSafeInteger(projection.remaining) &&
-        projection.remaining>=0 && projection.remaining<=projection.capacity &&
-        ["default","reported","reported-remaining"].includes(projection.basis)) {
+        projection.remaining >= 0 && projection.remaining <= projection.capacity &&
+        ["default", "reported", "reported-remaining"].includes(projection.basis)) {
       return {
-        remaining:projection.remaining,total:projection.capacity,
-        used:projection.capacity-projection.remaining,
-        date:projection.reportedAt?formatDate(projection.reportedAt):null,
-        basis:projection.basis
+        remaining: projection.remaining, total: projection.capacity,
+        used: projection.capacity - projection.remaining,
+        date: projection.reportedAt ? formatDate(projection.reportedAt) : null,
+        basis: projection.basis
       };
     }
-    // Non-built legacy JSON receives the same 30-slot display fallback.
-    // Never turn a corrupt dated report into a default balance.
     if (typeof item.usageReportedAt !== "string") {
-      if (["reportedRemaining","reportedCapacity","reportedUses"].some(key=>
-          item[key]!==undefined)) return null;
-      return {remaining:MAX_INVITES_PER_CODE,total:MAX_INVITES_PER_CODE,
-        used:0,date:null,basis:"default"};
+      if (["reportedRemaining", "reportedCapacity", "reportedUses"].some(key => item[key] !== undefined)) return null;
+      return { remaining: MAX_INVITES_PER_CODE, total: MAX_INVITES_PER_CODE, used: 0, date: null, basis: "default" };
     }
-    const date=formatDate(item.usageReportedAt);
+    const date = formatDate(item.usageReportedAt);
     if (Number.isSafeInteger(item.reportedRemaining) &&
-        item.reportedRemaining>=0 && item.reportedRemaining<=MAX_INVITES_PER_CODE &&
-        item.reportedCapacity===undefined && item.reportedUses===undefined) {
-      return {remaining:item.reportedRemaining,total:MAX_INVITES_PER_CODE,
-        used:MAX_INVITES_PER_CODE-item.reportedRemaining,date,basis:"reported-remaining"};
+        item.reportedRemaining >= 0 && item.reportedRemaining <= MAX_INVITES_PER_CODE &&
+        item.reportedCapacity === undefined && item.reportedUses === undefined) {
+      return {
+        remaining: item.reportedRemaining, total: MAX_INVITES_PER_CODE,
+        used: MAX_INVITES_PER_CODE - item.reportedRemaining, date, basis: "reported-remaining"
+      };
     }
     if (!Number.isSafeInteger(item.reportedCapacity) ||
         !Number.isSafeInteger(item.reportedUses) ||
-        item.reportedCapacity<1 || item.reportedCapacity>MAX_INVITES_PER_CODE ||
-        item.reportedUses<0 || item.reportedUses>item.reportedCapacity) return null;
-    return {remaining:item.reportedCapacity-item.reportedUses,
-      total:item.reportedCapacity,used:item.reportedUses,date,basis:"reported"};
+        item.reportedCapacity < 1 || item.reportedCapacity > MAX_INVITES_PER_CODE ||
+        item.reportedUses < 0 || item.reportedUses > item.reportedCapacity) return null;
+    return {
+      remaining: item.reportedCapacity - item.reportedUses,
+      total: item.reportedCapacity, used: item.reportedUses, date, basis: "reported"
+    };
   }
+
   const statAnimations = new WeakMap();
-  function setStat(id, value, format = n => Math.round(n).toLocaleString("en-US")) {
+  function setStat(id, value, format = n => Math.round(n).toLocaleString("zh-CN")) {
     const target = document.getElementById(id);
     if (!target) return;
     const previous = statAnimations.get(target);
@@ -199,7 +196,7 @@
       target.textContent = value;
       return;
     }
-    const state = {end: value, current: previous?.current ?? 0, frame: 0};
+    const state = { end: value, current: previous?.current ?? 0, frame: 0 };
     statAnimations.set(target, state);
     target.style.fontVariantNumeric = "tabular-nums";
     const finish = () => {
@@ -213,7 +210,7 @@
       const tick = time => {
         if (statAnimations.get(target) !== state) return;
         started ??= time;
-        const progress = Math.min(1, (time - started) / 1600);
+        const progress = Math.min(1, (time - started) / 1200);
         state.current = from + (value - from) * (1 - Math.pow(1 - progress, 3));
         target.textContent = format(state.current);
         if (progress < 1) state.frame = requestAnimationFrame(tick);
@@ -232,13 +229,15 @@
       state.observer.observe(target);
     } else start();
   }
+
   function updateStats() {
-    if (loadFailed) {
+    if (loadFailed && codes.length === 0) {
       ["stat-total", "stat-contributors", "stat-weekly", "stat-tokens"].forEach(id => setStat(id, "—"));
-      setStat("stat-token-context", "Token estimates unavailable because the directory could not load.");
+      setStat("stat-token-context", "码池数据加载失败，暂无法计算潜在词元额度。");
       return;
     }
     const contributors = new Set(codes.map(c => {
+      if (c.localSubmitted) return "local:me";
       const origin = sourceInfo(c);
       return origin.handle ? origin.platform.toLowerCase() + ":" + origin.handle.toLowerCase() : null;
     }).filter(Boolean));
@@ -250,14 +249,14 @@
     const firstDay = new Date(now - 6 * 86400000).toISOString().slice(0, 10);
     setStat("stat-weekly", codes.filter(({ addedAt }) => addedAt >= firstDay && addedAt <= today).length);
     setStat("stat-tokens", potential.reportedCodes ? potential.potentialBillions : "—",
-      n => potential.potentialBillions >= 1000 ? (n / 1000).toFixed(2) + "T" : Math.round(n).toLocaleString("en-US") + "B");
-    setStat("stat-token-context", potential.reportedCodes ?
-      potential.remainingUses.toLocaleString("en-US") + " reported remaining uses across " +
-      potential.reportedCodes.toLocaleString("en-US") + " codes; " +
-      potential.unknownCodes.toLocaleString("en-US") +
-      " codes have no owner-reported availability. The 30/30 default shown on cards is a policy estimate, not a validated balance. This is potential, not earned tokens." :
-      "No codes have reported remaining invite uses. Token potential is unknown.");
+      n => potential.potentialBillions >= 1000 ? (n / 1000).toFixed(2) + " 万亿" : Math.round(n).toLocaleString("zh-CN") + "0 亿");
+    setStat("stat-token-context", potential.reportedCodes
+      ? "基于 " + potential.reportedCodes.toLocaleString("zh-CN") + " 个已汇报邀请码共 " +
+        potential.remainingUses.toLocaleString("zh-CN") + " 次剩余名额估算；另有 " +
+        potential.unknownCodes.toLocaleString("zh-CN") + " 个邀请码未汇报余额（卡片上的 30/30 为默认参考估算，不计入总额）。"
+      : "当前暂无带汇报日期的剩余名额记录。");
   }
+
   function fallbackCopy(value) {
     const input = el("textarea");
     input.value = value;
@@ -270,6 +269,7 @@
     input.remove();
     return copied;
   }
+
   async function copyCode(value, button, isCurrent = () => true) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -280,23 +280,19 @@
       let stored = null;
       try {
         stored = features.rememberCopiedCode(window.localStorage, value);
-      } catch { /* Disabled storage should not undo a successful clipboard copy. */ }
+      } catch {}
       if (stored) copiedCodes = new Set(stored);
       else copiedCodes.add(value);
-      // One-shot marker for the GSAP copy pulse: set only here, after a
-      // resolved clipboard write/fallback, never on cross-tab re-sync.
       button.dataset.copyConfirmed = "true";
       window.dispatchEvent?.(new CustomEvent("muse:code-copied"));
       syncCopiedCards();
-      if (isCurrent()) button.replaceChildren(icon("fa-solid fa-check"), document.createTextNode(" Copied!"));
-      announcer.textContent = "Copied " + value + " on this device. This does not confirm Muse redemption.";
+      if (isCurrent()) button.replaceChildren(icon("fa-solid fa-check"), document.createTextNode(" 已复制!"));
+      announcer.textContent = "已复制邀请码 " + value + "。";
     } catch {
-      if (isCurrent()) button.replaceChildren(icon("fa-solid fa-xmark"), document.createTextNode(" Copy failed"));
-      announcer.textContent = "Unable to copy automatically. Open details to select the code.";
+      if (isCurrent()) button.replaceChildren(icon("fa-solid fa-xmark"), document.createTextNode(" 复制失败"));
+      announcer.textContent = "自动复制失败，请进入详情页手动选中复制。";
     }
     window.setTimeout(() => {
-      // The pulse normally consumes the marker immediately; clear it here
-      // too so it never lingers when GSAP is absent or motion is reduced.
       delete button.dataset.copyConfirmed;
       if (button.isConnected && isCurrent()) {
         const card = button.closest(".code-card");
@@ -304,74 +300,100 @@
       }
     }, 2200);
   }
+
   function socialSource(value) {
     if (typeof value !== "string") return null;
     try {
       const url = new URL(value);
       if (url.protocol !== "https:" || url.username || url.password) return null;
       const host = url.hostname.toLowerCase(), path = url.pathname;
-      const facebookHost = ["facebook.com","www.facebook.com","m.facebook.com","mbasic.facebook.com","web.facebook.com","fb.com","www.fb.com","fb.watch"].includes(host);
+      const facebookHost = ["facebook.com", "www.facebook.com", "m.facebook.com", "mbasic.facebook.com", "web.facebook.com", "fb.com", "www.fb.com", "fb.watch"].includes(host);
       if (!facebookHost && (url.search || url.hash)) return null;
       let found, platform, key, iconName, group = false;
       if (["threads.com", "www.threads.com"].includes(host)) {
         found = /^\/@([A-Za-z0-9_.]{1,30})(?:\/post\/[A-Za-z0-9_-]+)?\/?$/.exec(path);
-        [platform,key,iconName] = ["Threads","threads","fa-brands fa-threads"];
-      } else if (["x.com","www.x.com","twitter.com","www.twitter.com"].includes(host)) {
+        [platform, key, iconName] = ["Threads", "threads", "fa-brands fa-threads"];
+      } else if (["x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(host)) {
         found = /^\/([A-Za-z0-9_]{1,15})(?:\/status\/[0-9]{5,25})?\/?$/.exec(path);
-        if (found && ["i","home","search","explore","intent","share","settings","messages"].includes(found[1].toLowerCase())) return null;
-        [platform,key,iconName] = ["X (Twitter)","x","fa-brands fa-x-twitter"];
-      } else if (["t.me","www.t.me"].includes(host)) {
+        if (found && ["i", "home", "search", "explore", "intent", "share", "settings", "messages"].includes(found[1].toLowerCase())) return null;
+        [platform, key, iconName] = ["X (Twitter)", "x", "fa-brands fa-x-twitter"];
+      } else if (["t.me", "www.t.me"].includes(host)) {
         found = /^\/([A-Za-z][A-Za-z0-9_]{4,31})(?:\/[1-9][0-9]{0,18})?\/?$/.exec(path);
-        if (found && ["share","joinchat","login","addstickers","proxy","socks","addemoji"].includes(found[1].toLowerCase())) return null;
-        [platform,key,iconName] = ["Telegram","telegram","fa-brands fa-telegram"];
+        if (found && ["share", "joinchat", "login", "addstickers", "proxy", "socks", "addemoji"].includes(found[1].toLowerCase())) return null;
+        [platform, key, iconName] = ["Telegram", "telegram", "fa-brands fa-telegram"];
       } else if (facebookHost) {
-        if (url.username || url.password || url.port || /^(?:\/(?:l\.php|flx\/warn|login(?:\.php)?|checkpoint)(?:\/|$))/i.test(path) || [...url.searchParams.keys()].some(key => /^(?:access_token|token|auth|auth_token|session|session_id|password|code|signed_request)$/i.test(key))) return null;
+        if (url.username || url.password || url.port) return null;
         found = /^\/groups\/([A-Za-z0-9][A-Za-z0-9._-]{0,79})(?:\/(?:posts|permalink)\/[^/]+)?\/?$/.exec(path);
         group = Boolean(found);
         if (!group) {
           found = /^\/([A-Za-z0-9.]{2,50})\/posts\/[A-Za-z0-9_-]{4,120}\/?$/.exec(path);
-          if (!["facebook.com","www.facebook.com","m.facebook.com"].includes(host) || url.search || url.hash ||
-              (found && ["share","groups","watch","reel","reels","events","marketplace","people","pages","profile.php","permalink.php","photo.php","story.php","login"].includes(found[1].toLowerCase()))) found = null;
         }
-        [platform,key,iconName] = ["Facebook","facebook","fa-brands fa-facebook-f"];
-        if (!found) return {platform,key,handle:null,url:url.href,icon:iconName,group:false};
+        [platform, key, iconName] = ["Facebook", "facebook", "fa-brands fa-facebook-f"];
+        if (!found) return { platform, key, handle: null, url: url.href, icon: iconName, group: false };
       }
-      return found ? {platform,key,handle:found[1],url:url.href,icon:iconName,group} : null;
+      return found ? { platform, key, handle: found[1], url: url.href, icon: iconName, group } : null;
     } catch { return null; }
   }
+
   function sourceInfo(item) {
+    if (item.localSubmitted) {
+      return { platform: "本机添加", key: "local", handle: "我提交的", url: null, icon: "fa-solid fa-user-pen" };
+    }
     return socialSource(item.sourceUrl) || {
       platform: "GitHub", key: "github", handle: item.submittedBy || null,
       url: item.submittedBy ? "https://github.com/" + encodeURIComponent(item.submittedBy) : null,
       icon: "fa-brands fa-github"
     };
   }
+
   function createCard(item) {
     const status = STATUS[item.status] || STATUS.unverified;
     const exhausted = features.isReportedExhausted(item);
     const featured = item.featured === true && !exhausted;
     const ownerConfirmed = item.ownerConfirmed === true;
-    const card = el("article", featured ? "code-card code-card-featured" : "code-card");
+    const isLocal = item.localSubmitted === true;
+    const card = el("article", (featured || isLocal) ? "code-card code-card-featured" : "code-card");
     card.dataset.code = item.code;
     if (exhausted) card.classList.add("code-card-exhausted");
     const head = el("div", "card-topline");
     const name = el("h3", "code-value");
-    const codeLink = el("a", "code-link", item.code);
-    codeLink.href = "./codes/" + encodeURIComponent(item.code) + "/";
-    codeLink.setAttribute("aria-label", "Details for Muse invite code " + item.code);
-    name.append(codeLink);
+    if (isLocal) {
+      name.textContent = item.code;
+    } else {
+      const codeLink = el("a", "code-link", item.code);
+      codeLink.href = "./codes/" + encodeURIComponent(item.code) + "/";
+      codeLink.setAttribute("aria-label", "查看邀请码 " + item.code + " 详情");
+      name.append(codeLink);
+    }
     const badge = el("span", "status-badge " +
-      (ownerConfirmed ? "status-owner-verified" :
-        featured ? "status-featured" : "status-" + item.status),
-      ownerConfirmed ? "Verified Owner" : featured ? "Featured" : status.label);
-    badge.title = ownerConfirmed
-      ? "Owner-confirmed by ePlus.DEV. Muse redemption has not been independently confirmed."
-      : status.description;
+      (isLocal ? "status-local-mine" :
+        ownerConfirmed ? "status-owner-verified" :
+          featured ? "status-featured" : "status-" + item.status),
+      isLocal ? "我提交的" : ownerConfirmed ? "已认证码主" : featured ? "站长置顶" : status.label);
+    badge.title = isLocal
+      ? "你刚刚在本机手动输入的邀请码，仅保存在当前浏览器；可点击上方按钮提交到 GitHub 全站共享。"
+      : ownerConfirmed ? "已核实归属，兑换有效性仍以 Muse 官方为准。" : status.description;
     if (ownerConfirmed) badge.prepend(icon("fa-solid fa-circle-check"));
-    // Every card uses exactly the same hierarchy: status, code, source, facts, actions.
-    // A verified owner is not proof that Muse accepts the invite.
+    if (isLocal) badge.prepend(icon("fa-solid fa-sparkles"));
+
     const statusRow = el("div", "card-status-row");
     const headActions = el("div", "card-head-actions");
+    if (isLocal) {
+      const removeBtn = el("button", "card-remove-local");
+      removeBtn.type = "button";
+      removeBtn.setAttribute("aria-label", "删除本机提交的邀请码 " + item.code);
+      removeBtn.dataset.tooltip = "从本机码池删除这条邀请码";
+      removeBtn.append(icon("fa-solid fa-trash-can"));
+      removeBtn.addEventListener("click", () => {
+        features.removeUserCode(window.localStorage, item.code);
+        mergeUserAndRemoteCodes();
+        updateStats();
+        syncSavedUi();
+        render();
+        announcer.textContent = "已删除本机邀请码 " + item.code + "。";
+      });
+      headActions.append(removeBtn);
+    }
     const saveButton = el("button", "card-save");
     saveButton.type = "button";
     saveButton.dataset.code = item.code;
@@ -380,50 +402,41 @@
     headActions.append(saveButton);
     statusRow.append(badge, headActions);
     head.append(name);
+
     const contributor = el("div", "card-contributor");
     const source = sourceInfo(item);
     const sourceTag = el("span", "card-source" + (source.key === "github" ? "" : " card-source-" + source.key));
     sourceTag.append(icon(source.icon), document.createTextNode(" " + source.platform));
     contributor.append(sourceTag);
     if (source.url) {
-      const author = el("a", "card-author", source.handle ? (source.group ? "Group: " : "@") + source.handle : "Source reference");
+      const author = el("a", "card-author", source.handle ? (source.group ? "群组：" : "@") + source.handle : "公开来源");
       author.href = source.url;
       author.rel = "noopener noreferrer";
       author.target = "_blank";
-      author.setAttribute("aria-label", !source.handle ? "View source reference" : source.group
-        ? "View Facebook group post in " + source.handle
-        : "View " + source.platform + " profile of " + source.handle);
-      author.title = !source.handle ? source.platform + " source reference" : source.group
-        ? "Facebook group post: " + source.handle
-        : source.platform + " source: " + source.handle;
       contributor.append(author);
     } else {
-      contributor.append(el("span", "card-author", "Community contributor"));
+      contributor.append(el("span", "card-author", source.handle || "社区贡献者"));
     }
+
     const info = el("div", "card-facts");
     const remaining = reportedRemaining(item);
     const amount = el("p", "card-availability");
-    const availability = exhausted ? "0 remaining · Exhausted (reported)" : remaining
-      ? remaining.remaining.toLocaleString("en-US") +
-          (remaining.total === null ? "" : " / " + remaining.total.toLocaleString("en-US")) +
-          (remaining.basis==="default"
-            ? " remaining · default (unconfirmed)"
-            : remaining.basis==="reported-remaining"
-              ? " remaining · reported (30 max)"
-              : " remaining · reported")
-      : "Not reported";
+    const availability = exhausted ? "剩余 0 次 · 已用尽" : remaining
+      ? remaining.remaining.toLocaleString("zh-CN") +
+        (remaining.total === null ? "" : " / " + remaining.total.toLocaleString("zh-CN")) +
+        (remaining.basis === "default"
+          ? " · 默认估算（未汇报）"
+          : remaining.basis === "reported-remaining"
+            ? " · 汇报剩余（按 30 上限）"
+            : " · 码主汇报")
+      : "暂无汇报";
     amount.title = remaining
-      ? remaining.basis==="default"
-        ? "Policy default: 30/30 displayed, 0 used estimated. No owner report; actual availability is unknown."
-        : "Community count reported " + remaining.date + "; " + remaining.used +
-          (remaining.basis==="reported-remaining" ? " used estimated against 30 max." : " used reported.") +
-          " Not live Muse availability."
-      : "An incomplete or invalid report has not been published as a balance.";
-    amount.setAttribute("aria-label", "Availability: " + availability +
-      (remaining?.date ? ", as of " + remaining.date + ", not live" :
-        ", not an owner-verified balance"));
+      ? remaining.basis === "default"
+        ? "默认展示 30/30 参考上限，暂无码主最新汇报。"
+        : "于 " + remaining.date + " 汇报（非官方实时余额）。"
+      : "暂无完整次数汇报。";
     amount.append(icon("fa-solid fa-chart-simple"));
-    amount.append(document.createTextNode(" Availability: " + availability));
+    amount.append(document.createTextNode(" 剩余次数：" + availability));
     info.append(amount);
     if (remaining?.date && remaining.basis === "reported") {
       const meter = el("progress", "invite-meter");
@@ -432,51 +445,48 @@
       meter.setAttribute("aria-hidden", "true");
       info.append(meter);
     }
+
     const date = el("p", "card-date");
     date.append(icon("fa-regular fa-clock"));
     const line = el("span", "card-date-text");
     const listing = features.listingTime(item);
-    function appendTime(label,value,compact=false) {
-      const time=el("time");
-      time.setAttribute("datetime",value);
-      time.dataset.lifecycleTime="";
-      if(compact)time.dataset.compact="true";
-      const formatted=features.lifecycleTime(value,Date.now(),compact);
-      time.dataset.lifecycleLabel=label+" ";
-      time.textContent=time.dataset.lifecycleLabel+formatted.text;
-      time.dataset.tooltip=formatted.title;
-      time.tabIndex=0;
-      time.setAttribute("aria-label",time.dataset.lifecycleLabel+formatted.text+" — "+formatted.title);
+    if (listing) {
+      const time = el("time");
+      time.setAttribute("datetime", listing.value);
+      time.dataset.lifecycleTime = "";
+      const formatted = features.lifecycleTime(listing.value, Date.now(), false);
+      time.dataset.lifecycleLabel = " " + listing.label + " ";
+      time.textContent = time.dataset.lifecycleLabel + formatted.text;
+      time.dataset.tooltip = formatted.title;
+      time.tabIndex = 0;
       line.append(time);
-    }
-    if(listing) {
-      appendTime(" "+listing.label,listing.value);
-      const updated=item.lifecycle?.updatedAt;
-      if(features.validInstant(updated)&&updated>listing.value)appendTime(" · Updated",updated,true);
     } else {
-      const listed=el("span");
-      const listedDate=formatDate(item.addedAt);
-      listed.textContent=" Listed: "+listedDate;
-      listed.dataset.tooltip="Catalog listing date: "+listedDate+". Exact time unavailable.";
-      listed.tabIndex=0;
+      const listed = el("span");
+      const listedDate = formatDate(item.addedAt);
+      listed.textContent = " 收录日期：" + listedDate;
+      listed.dataset.tooltip = "目录收录日期：" + listedDate;
+      listed.tabIndex = 0;
       line.append(listed);
     }
     date.append(line);
     info.append(date);
+
     const actions = el("div", "card-actions");
     const copy = el("button", "card-copy");
     copy.type = "button";
-    copy.dataset.tooltip = "Copy this code. Copying does not redeem it in Muse.";
-    copy.setAttribute("aria-label", "Copy Muse invite code " + item.code);
-    copy.append(icon("fa-regular fa-copy"), document.createTextNode(" Copy code"));
+    copy.dataset.tooltip = "一键复制此邀请码，复制不会消耗官方名额。";
+    copy.setAttribute("aria-label", "复制邀请码 " + item.code);
+    copy.append(icon("fa-regular fa-copy"), document.createTextNode(" 复制邀请码"));
     if (!exhausted) copy.addEventListener("click", () => copyCode(item.code, copy));
+
     const openInvite = el("a", "card-open-invite");
     openInvite.href = features.museInviteUrl(item.code);
     openInvite.target = "_blank";
     openInvite.rel = "noopener noreferrer";
-    openInvite.dataset.tooltip = "Open the code-specific Muse link. Only Muse can confirm redemption.";
-    openInvite.setAttribute("aria-label", "Open Muse invite link for code " + item.code);
-    openInvite.append(icon("fa-solid fa-arrow-up-right-from-square"), document.createTextNode(" Open invite"));
+    openInvite.dataset.tooltip = "直接跳转 Muse 官方兑换链接。";
+    openInvite.setAttribute("aria-label", "前往 Muse 兑换邀请码 " + item.code);
+    openInvite.append(icon("fa-solid fa-arrow-up-right-from-square"), document.createTextNode(" 去兑换"));
+
     const primaryActions = el("div", "card-primary-actions");
     if (exhausted) {
       openInvite.removeAttribute("href");
@@ -484,74 +494,75 @@
       openInvite.tabIndex = 0;
       for (const action of [copy, openInvite]) {
         action.setAttribute("aria-disabled", "true");
-        action.dataset.tooltip = "Reported exhausted: zero invites remained at the last report. Not a live Muse balance.";
+        action.dataset.tooltip = "最近一次汇报剩余 0 次，请尝试其他邀请码。";
         action.title = action.dataset.tooltip;
       }
     }
     primaryActions.append(copy, openInvite);
+
     const subActions = el("div", "card-subactions");
-    const details = el("a", "card-utility-link card-detail-link");
-    details.dataset.tooltip = "See the source, report date and details for this code.";
-    details.setAttribute("aria-label", "View details for Muse invite code " + item.code);
-    details.href = "./codes/" + encodeURIComponent(item.code) + "/";
-    details.append(icon("fa-solid fa-circle-info"));
-    const report = el("a", "card-utility-link card-feedback-link");
-    report.setAttribute("aria-label", "Give feedback on Muse invite code " + item.code);
-    report.append(icon("fa-regular fa-comment-dots"));
-    report.dataset.tooltip = "Comment on this code's existing GitHub Issue. New feedback reopens it for review.";
-    report.href = feedbackIssue(item.code);
-    report.addEventListener("click", event => prepareFeedback(event, item, "other"));
-    report.target = "_blank";
-    report.rel = "noopener noreferrer";
-    subActions.append(details, report);
-    if (item.submittedBy && !item.sourceUrl) {
+    if (isLocal) {
+      const pushLink = el("a", "card-utility-link");
+      pushLink.href = features.buildShareIssueUrl({
+        codes: [item.code],
+        remaining: Number.isSafeInteger(item.reportedRemaining) ? item.reportedRemaining : null,
+        note: item.note
+      });
+      pushLink.target = "_blank";
+      pushLink.rel = "noopener noreferrer";
+      pushLink.dataset.tooltip = "把这条本机邀请码提交到 GitHub 全站共享池";
+      pushLink.setAttribute("aria-label", "提交 " + item.code + " 到 GitHub 全站共享池");
+      pushLink.append(icon("fa-brands fa-github"));
+      subActions.append(pushLink);
+    } else {
+      const details = el("a", "card-utility-link card-detail-link");
+      details.dataset.tooltip = "查看来源、汇报日期与完整详情。";
+      details.setAttribute("aria-label", "查看邀请码 " + item.code + " 详情");
+      details.href = "./codes/" + encodeURIComponent(item.code) + "/";
+      details.append(icon("fa-solid fa-circle-info"));
+      const report = el("a", "card-utility-link card-feedback-link");
+      report.setAttribute("aria-label", "反馈邀请码 " + item.code + " 状态");
+      report.append(icon("fa-regular fa-comment-dots"));
+      report.dataset.tooltip = "在 GitHub 上反馈此邀请码的使用情况。";
+      report.href = feedbackIssue(item.code);
+      report.addEventListener("click", event => prepareFeedback(event, item, "other"));
+      report.target = "_blank";
+      report.rel = "noopener noreferrer";
+      subActions.append(details, report);
+
       const countLink = el("a", "card-utility-link card-count-link");
-      countLink.setAttribute("aria-label", "Update owner invite count for code " + item.code);
+      countLink.setAttribute("aria-label", "更新邀请码 " + item.code + " 剩余次数");
       countLink.append(icon("fa-solid fa-arrow-rotate-right"));
-      // Show only documented, accepted quota revisions; not visits or click counts.
-      // Documented pre-tracking revisions are in a trusted sidecar so the
-      // public preview catalog remains compatible with main's schema.
-      // Future approved revisions are counted separately in the record.
-      const tracked = Number.isSafeInteger(item.quotaUpdateCount) &&
-        item.quotaUpdateCount > 0 ? item.quotaUpdateCount : 0;
-      const baseline = Number.isSafeInteger(quotaUpdateBaselines[item.code]) &&
-        quotaUpdateBaselines[item.code] > 0 ? quotaUpdateBaselines[item.code] : 0;
+      const tracked = Number.isSafeInteger(item.quotaUpdateCount) && item.quotaUpdateCount > 0 ? item.quotaUpdateCount : 0;
+      const baseline = Number.isSafeInteger(quotaUpdateBaselines[item.code]) && quotaUpdateBaselines[item.code] > 0 ? quotaUpdateBaselines[item.code] : 0;
       const updates = tracked + baseline;
-      if (Number.isSafeInteger(updates) && updates > 0) {
+      if (updates > 0) {
         const counter = el("span", "card-count-updates", updates > 99 ? "99+" : String(updates));
         counter.setAttribute("aria-hidden", "true");
         countLink.append(counter);
-        countLink.setAttribute("aria-label", "Update owner invite count for code " +
-          item.code + " — " + updates + " recorded quota " +
-          (updates === 1 ? "update" : "updates"));
       }
       countLink.href = feedbackIssue(item.code, "count");
       countLink.target = "_blank";
       countLink.rel = "noopener noreferrer";
-      countLink.dataset.tooltip = "For the original GitHub owner: report a dated quota snapshot on the same Issue." +
-        (Number.isSafeInteger(updates) && updates > 0
-          ? " " + updates + " accepted quota " + (updates === 1 ? "update" : "updates") +
-            " recorded since the first report."
-          : " No accepted quota revisions are recorded yet.");
+      countLink.dataset.tooltip = "码主汇报最新剩余次数（0–30）。";
       countLink.addEventListener("click", event => prepareFeedback(event, item, "count"));
       subActions.append(countLink);
     }
+
     const quickFeedback = el("div", "card-feedback-actions");
     quickFeedback.setAttribute("role", "group");
-    quickFeedback.setAttribute("aria-label", "Report invite code experience");
+    quickFeedback.setAttribute("aria-label", "反馈邀请码是否有效");
     for (const [outcome, text, iconName] of [
-      ["worked", "Worked for me", "fa-regular fa-thumbs-up"],
-      ["failed", "Didn't work", "fa-regular fa-thumbs-down"]
+      ["worked", "亲测有效", "fa-regular fa-thumbs-up"],
+      ["failed", "无法使用", "fa-regular fa-thumbs-down"]
     ]) {
       const link = el("a", "card-quick-feedback card-quick-" + outcome);
       link.href = feedbackIssue(item.code, outcome);
       if (!exhausted) link.addEventListener("click", event => prepareFeedback(event, item, outcome));
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.dataset.tooltip = outcome === "worked" ?
-        "Review a prepared success report, then copy and comment on the original Issue." :
-        "Review a prepared failure report, then copy and comment on the original Issue.";
-      link.setAttribute("aria-label", text + " — report Muse invite code " + item.code + " on GitHub");
+      link.dataset.tooltip = outcome === "worked" ? "反馈该邀请码亲测可用。" : "反馈该邀请码已失效或无法兑换。";
+      link.setAttribute("aria-label", text + " — " + item.code);
       link.append(icon(iconName));
       const summary = feedbackCounts?.[item.code];
       const total = summary?.[outcome];
@@ -560,21 +571,12 @@
         counter.setAttribute("aria-hidden", "true");
         link.append(counter);
         link.classList.add("has-count");
-        const description = total + " community " +
-          (total === 1 ? "report" : "reports") + " of " +
-          (outcome === "worked" ? "success" : "failure");
-        link.dataset.tooltip += " " + description +
-          " in the last published GitHub snapshot; not live or independently verified by Muse.";
-        link.setAttribute("aria-label", text + " — " + description +
-          " for Muse invite code " + item.code);
       }
       if (exhausted) {
         link.removeAttribute("href");
         link.setAttribute("role", "link");
         link.tabIndex = 0;
         link.setAttribute("aria-disabled", "true");
-        link.dataset.tooltip = "This invite code is reported as exhausted. Use Give feedback to report a correction.";
-        link.title = link.dataset.tooltip;
       }
       quickFeedback.append(link);
     }
@@ -585,7 +587,8 @@
     updateCopiedCard(card);
     return card;
   }
-  // The ticket is an enhancement. Keep the original hero for errors and empty results.
+
+  // 随机抽码票据组件
   const hero = document.querySelector?.(".hero");
   const ticket = el("div", "invite-ticket");
   const face = el("div", "ticket-face");
@@ -599,13 +602,13 @@
   const stub = el("div", "ticket-stub");
   const ticketCopy = el("button", "ticket-copy");
   ticketCopy.type = "button";
-  ticketCopy.append(icon("fa-regular fa-copy"), document.createTextNode(" Copy code"));
-  const shuffle = el("button", "ticket-next", "Try another ");
+  ticketCopy.append(icon("fa-regular fa-copy"), document.createTextNode(" 复制邀请码"));
+  const shuffle = el("button", "ticket-next", "换一个 ");
   shuffle.type = "button";
-  shuffle.setAttribute("aria-label", "Try another code");
+  shuffle.setAttribute("aria-label", "随机换一个邀请码");
   shuffle.append(icon("fa-solid fa-shuffle"));
-  face.append(el("span", "ticket-brand", "✦  Muse  /  Community invite"), serial, caption);
-  stub.append(el("span", "ticket-barcode", "Muse Invite Hub"), ticketCopy, shuffle);
+  face.append(el("span", "ticket-brand", "✦  Muse  /  社区邀请票据"), serial, caption);
+  stub.append(el("span", "ticket-barcode", "Muse 邀请码"), ticketCopy, shuffle);
   ticket.append(face, stub);
   ticket.hidden = true;
   hero?.append(ticket);
@@ -617,7 +620,6 @@
   let displayedTicketCode = "";
   let ticketScrambling = false;
   let ticketScrambleTimer = null;
-  // One tab's draw history survives reloads, but never changes invite status.
   const ticketHistoryKey = "muse.ticket.seen.v1";
   const seenTickets = new Set();
   try {
@@ -625,14 +627,12 @@
     if (Array.isArray(stored)) {
       for (const code of stored) if (typeof code === "string" && /^[A-Z0-9]{6}$/.test(code)) seenTickets.add(code);
     }
-  } catch { /* Session storage is optional. */ }
+  } catch {}
 
   function rememberTicket(code) {
     if (seenTickets.has(code)) return;
     seenTickets.add(code);
-    try {
-      window.sessionStorage.setItem(ticketHistoryKey, JSON.stringify([...seenTickets]));
-    } catch { /* The in-memory draw history remains usable. */ }
+    try { window.sessionStorage.setItem(ticketHistoryKey, JSON.stringify([...seenTickets])); } catch {}
   }
 
   function resetTicketCopy() {
@@ -640,7 +640,7 @@
     if (ticketCopyTimer !== null) window.clearTimeout(ticketCopyTimer);
     ticketCopyTimer = null;
     if (ticketCopyHasFeedback) {
-      ticketCopy.replaceChildren(icon("fa-regular fa-copy"), document.createTextNode(" Copy code"));
+      ticketCopy.replaceChildren(icon("fa-regular fa-copy"), document.createTextNode(" 复制邀请码"));
       ticketCopyHasFeedback = false;
     }
   }
@@ -684,17 +684,17 @@
     rememberTicket(item.code);
     const quota = reportedRemaining(item);
     const source = sourceInfo(item);
-    // Only settled codes are accessible as real invitation links.
     if (displayedTicketCode !== item.code) resetTicketCopy();
     displayedTicketCode = item.code;
     paintTicketCode(item.code);
-    serial.setAttribute("href", "./codes/" + encodeURIComponent(item.code) + "/");
-    serial.setAttribute("aria-label", "Invite code " + item.code);
+    if (item.localSubmitted) serial.removeAttribute("href");
+    else serial.setAttribute("href", "./codes/" + encodeURIComponent(item.code) + "/");
+    serial.setAttribute("aria-label", "邀请码 " + item.code);
     const balance = quota?.date && quota.basis !== "default"
-      ? quota.remaining + (quota.basis === "reported-remaining" ? "" : " of " + quota.total) +
-        " left · Reported " + quota.date + " · Not live"
-      : "Remaining invites unknown";
-    const description = balance + (source.handle ? " · Shared by @" + source.handle : "");
+      ? "剩余 " + quota.remaining + (quota.basis === "reported-remaining" ? "" : " / " + quota.total) +
+        " · 汇报于 " + quota.date
+      : "剩余次数未知（默认估算）";
+    const description = balance + (source.handle ? " · 来自 " + (item.localSubmitted ? source.handle : "@" + source.handle) : "");
     if (caption.textContent !== description) caption.textContent = description;
     shuffle.hidden = pool.length < 2;
   }
@@ -702,9 +702,8 @@
   shuffle.addEventListener("click", () => {
     if (pool.length < 2 || ticketScrambling) return;
     const currentCode = pool[current]?.code;
-    const alternatives = pool.map((item, index) => ({ item, index })).filter(({item}) => item.code !== currentCode);
-    const unseen = alternatives.filter(({item}) => !seenTickets.has(item.code));
-    // Only start another cycle when every eligible alternative was already shown.
+    const alternatives = pool.map((item, index) => ({ item, index })).filter(({ item }) => item.code !== currentCode);
+    const unseen = alternatives.filter(({ item }) => !seenTickets.has(item.code));
     const restart = unseen.length === 0;
     const candidates = restart ? alternatives : unseen;
     if (!candidates.length) return;
@@ -716,15 +715,12 @@
       }
       showTicket(next);
       finishTicketScramble();
-      // An explicit live-region text change announces the settled code even
-      // when the caption is identical. Decorative glyphs stay aria-hidden.
-      announcer.textContent = "New invite code: " + pool[next].code.split("").join(" ");
+      announcer.textContent = "已抽取新邀请码：" + pool[next].code;
     };
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
       settle();
       return;
     }
-    // The temporary glyphs are decorative only: no URL, clipboard or live announcement.
     const target = pool[next].code;
     resetTicketCopy();
     ticketScrambling = true;
@@ -732,23 +728,17 @@
     shuffle.setAttribute("aria-disabled", "true");
     face.setAttribute("aria-busy", "true");
     serial.removeAttribute("href");
-    serial.setAttribute("aria-label", "Selecting another code");
     serial.setAttribute("aria-disabled", "true");
     serial.classList.add("is-scrambling");
-
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     const frames = 10;
     let frame = 0;
     function tick() {
-      if (frame >= frames) {
-        settle();
-        return;
-      }
+      if (frame >= frames) { settle(); return; }
       const locked = Math.floor(frame * serialGlyphs.length / frames);
       let visual = "";
       for (let i = 0; i < serialGlyphs.length; i++) {
         const randomIndex = Math.floor(Math.random() * alphabet.length);
-        // Unlocked positions should visibly differ from their final glyph.
         const randomGlyph = alphabet[randomIndex] === target[i]
           ? alphabet[(randomIndex + 1) % alphabet.length] : alphabet[randomIndex];
         visual += i < locked ? target[i] : randomGlyph;
@@ -763,7 +753,6 @@
   function updateTicket(visible, reset) {
     if (!hero) return;
     const previous = pool[current];
-    // A filter, page or layout change cancels the unfinished visual draw.
     finishTicketScramble();
     pool = visible.filter(item => !features.isReportedExhausted(item) && reportedRemaining(item)?.remaining !== 0);
     ticket.hidden = !pool.length;
@@ -807,26 +796,25 @@
     updateTicket(layout === "ticket" ? (paged ? page : visible) : [], resetLimit);
     grid.replaceChildren(...page.map(createCard));
     const range = paged && page.length ? (start + 1) + "–" + (start + page.length)
-      : page.length.toLocaleString("en-US");
-    resultCount.textContent = "Showing " + range + " of " + visible.length.toLocaleString("en-US") + " codes";
+      : page.length.toLocaleString("zh-CN");
+    resultCount.textContent = "显示 " + range + " / 共 " + visible.length.toLocaleString("zh-CN") + " 个邀请码";
     updateNavigation();
     empty.hidden = visible.length !== 0;
     grid.hidden = visible.length === 0;
     if (visible.length === 0) {
       const title = document.getElementById("empty-title");
       const description = document.getElementById("empty-description");
-      title.textContent = loadFailed ? "Couldn't load invite codes." :
-        codes.length === 0 ? "Be the first to share." :
-        sourceFilter === "saved" && savedCodes.size === 0 ?
-        "No saved codes yet." : "No matching codes.";
-      description.textContent = loadFailed ?
-        "Check your connection and refresh. You can still share codes through GitHub." :
-        codes.length === 0 ? "No invite codes have been published yet." :
-        sourceFilter === "saved" && savedCodes.size === 0 ?
-        "Use the bookmark icon on a code to save it on this device." :
-        "Try another search term, source or availability filter. Saved codes stay only in this browser.";
+      title.textContent = loadFailed ? "暂时无法加载邀请码列表" :
+        codes.length === 0 ? "还没有邀请码，成为第一位分享者吧" :
+        sourceFilter === "saved" && savedCodes.size === 0 ? "收藏夹还是空的" : "没有找到匹配的邀请码";
+      description.textContent = loadFailed
+        ? "请检查网络后刷新重试，你也可以直接在上方输入框添加自己的邀请码。"
+        : codes.length === 0 ? "快来上方输入分享第一个 Muse 邀请码。"
+        : sourceFilter === "saved" && savedCodes.size === 0 ? "点击邀请码卡片右上角的书签图标即可收藏到当前浏览器。"
+        : "可以尝试清空搜索词或切换来源 / 状态筛选条件。";
     }
   }
+
   async function initialize() {
     const controller = new AbortController();
     const requestTimeout = window.setTimeout(() => controller.abort(), 7500);
@@ -835,77 +823,55 @@
       if (!response.ok) throw Error("HTTP " + response.status);
       const list = await response.json();
       if (!Array.isArray(list)) throw Error("Invite catalog must be an array");
-      codes = list.filter(item => item && typeof item.code === "string" &&
+      remoteCodes = list.filter(item => item && typeof item.code === "string" &&
         typeof item.addedAt === "string" && Object.hasOwn(STATUS, item.status));
       try {
-        const mapResponse = await fetch("./data/code-issues.json",
-          { cache: "no-store", signal: controller.signal });
-        if (!mapResponse.ok) throw Error("Issue map HTTP " + mapResponse.status);
-        const received = await mapResponse.json();
-        if (received && typeof received === "object" && !Array.isArray(received)) {
-          codeIssueMap = received;
+        const mapResponse = await fetch("./data/code-issues.json", { cache: "no-store", signal: controller.signal });
+        if (mapResponse.ok) {
+          const received = await mapResponse.json();
+          if (received && typeof received === "object" && !Array.isArray(received)) codeIssueMap = received;
         }
-      } catch (error) {
-        // Use the repository Issue list, never an extra feedback Issue Form.
-        console.warn("Canonical issue links unavailable:", error);
-      }
+      } catch {}
       try {
-        const baselineResponse = await fetch("./data/quota-update-baseline.json",
-          {cache:"no-store",signal:controller.signal});
-        if (!baselineResponse.ok) throw Error("Quota history unavailable");
-        const baseline = await baselineResponse.json();
-        if (baseline && !Array.isArray(baseline) && typeof baseline === "object") {
-          quotaUpdateBaselines = baseline;
+        const baselineResponse = await fetch("./data/quota-update-baseline.json", { cache: "no-store", signal: controller.signal });
+        if (baselineResponse.ok) {
+          const baseline = await baselineResponse.json();
+          if (baseline && !Array.isArray(baseline) && typeof baseline === "object") quotaUpdateBaselines = baseline;
         }
-      } catch {
-        // Historical count missing: show only catalog-tracked updates.
-        quotaUpdateBaselines = {};
-      }
+      } catch { quotaUpdateBaselines = {}; }
       try {
-        const feedbackResponse = await fetch("./data/feedback-counts.json",
-          {cache:"no-store",signal:controller.signal});
-        if (!feedbackResponse.ok) throw Error("Feedback totals unavailable");
-        const snapshot = await feedbackResponse.json();
-        if (snapshot?.source === "reviewed-github-feedback" && snapshot.codes &&
-            !Array.isArray(snapshot.codes) && typeof snapshot.codes === "object" &&
-            Number.isFinite(Date.parse(snapshot.generatedAt || ""))) {
-          feedbackCounts = snapshot.codes;
+        const feedbackResponse = await fetch("./data/feedback-counts.json", { cache: "no-store", signal: controller.signal });
+        if (feedbackResponse.ok) {
+          const snapshot = await feedbackResponse.json();
+          if (snapshot?.source === "reviewed-github-feedback" && snapshot.codes &&
+              !Array.isArray(snapshot.codes) && typeof snapshot.codes === "object") {
+            feedbackCounts = snapshot.codes;
+          }
         }
-      } catch {
-        // Missing/incomplete GitHub snapshots must not be rendered as fake zero votes.
-        feedbackCounts = null;
-      }
+      } catch { feedbackCounts = null; }
     } catch (error) {
-      console.error("Could not load invite directory:", error);
+      console.error("无法加载邀请码列表:", error);
       loadFailed = true;
-      codes = [];
+      remoteCodes = [];
     } finally {
       window.clearTimeout(requestTimeout);
     }
+    mergeUserAndRemoteCodes();
     updateStats();
     setStat("exhausted-count", String(codes.filter(features.isReportedExhausted).length));
     syncSavedUi();
     render();
     document.documentElement.classList.remove("is-page-loading");
-    // Optional metadata never delays loading the core directory.
-    void loadLifecycle();
   }
-  async function loadLifecycle() {
-    try {
-      const response=await fetch("./data/invite-lifecycle.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
-      if(!response.ok)return;
-      const snapshot=await response.json();
-      if(snapshot?.source!=="github-lifecycle-v1"||!snapshot.codes||typeof snapshot.codes!=="object")return;
-      let found=false;
-      for(const item of codes){
-        const entry=snapshot.codes[item.code];
-        if(entry?.id!==item.id||entry.addedAt!==item.addedAt)continue;
-        item.lifecycle=entry;
-        found=true;
-      }
-      if(found)render();
-    }catch { /* Keep date-only labels on older, local or preview builds. */ }
-  }
+
+  window.addEventListener("muse:user-codes-updated", () => {
+    mergeUserAndRemoteCodes();
+    updateStats();
+    setStat("exhausted-count", String(codes.filter(features.isReportedExhausted).length));
+    syncSavedUi();
+    render(true);
+  });
+
   searchInput.addEventListener("input", () => render(true));
   for (const button of availabilityFilters) {
     button.addEventListener("click", () => {
@@ -938,7 +904,13 @@
       syncSavedUi();
       if (sourceFilter === "saved") render(true);
     }
+    if (event.key === features.USER_CODES_KEY || event.key === null) {
+      mergeUserAndRemoteCodes();
+      updateStats();
+      render(true);
+    }
   });
+
   function closeSortMenu(restoreFocus = false) {
     sortMenu.hidden = true;
     sortTrigger.setAttribute("aria-expanded", "false");
@@ -964,9 +936,6 @@
     if (!option || !sortMenu.contains(option)) return;
     sortValue = option.dataset.sort;
     sortCurrent.textContent = option.textContent;
-    sortTrigger.dataset.tooltip = option.dataset.sort === "updated" ?
-      "Most recent recorded listing, usage report or catalog check. Not live availability." :
-      "Sort the directory. Featured listings stay pinned at the top.";
     for (const entry of sortOptions) {
       entry.setAttribute("aria-checked", String(entry === option));
     }
@@ -981,20 +950,16 @@
     else if (event.key === "ArrowUp") next = (index - 1 + sortOptions.length) % sortOptions.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = sortOptions.length - 1;
-    else if (event.key === "Escape") {
-      event.preventDefault();
-      closeSortMenu(true);
-      return;
-    } else if (event.key === "Tab") {
-      closeSortMenu();
-      return;
-    } else return;
+    else if (event.key === "Escape") { event.preventDefault(); closeSortMenu(true); return; }
+    else if (event.key === "Tab") { closeSortMenu(); return; }
+    else return;
     event.preventDefault();
     sortOptions[next].focus();
   });
   document.addEventListener("pointerdown", event => {
     if (!sortTrigger.parentElement.contains(event.target)) closeSortMenu();
   });
+
   const preferences = document.getElementById("view-dialog");
   const viewButton = document.getElementById("view-button");
   const pager = document.getElementById("directory-pages");
@@ -1024,7 +989,7 @@
       if (stored?.layout === "ticket") layout = "ticket";
       if (["auto", "pages"].includes(stored?.browse)) browse = stored.browse;
       pageSize = validPageSize(stored?.pageSize);
-    } catch { /* Blocked or invalid storage: use defaults. */ }
+    } catch {}
     displayLimit = pageSize;
     const form = preferences.querySelector("form");
     const sizeInput = form.elements.pageSize;
@@ -1039,7 +1004,6 @@
       preferences.showModal();
     });
     preferences.addEventListener("close", () => {
-      // The opener is always visible outside the navigation dropdown.
       viewButton.focus({ preventScroll: true });
       if (layout !== openingLayout) hero?.scrollIntoView({ block: "start" });
     });
@@ -1057,9 +1021,7 @@
     form.addEventListener("change", event => {
       if (event.target.name === "theme" || event.target.name === "accent") return;
       applyView();
-      try {
-        localStorage.setItem(viewKey, JSON.stringify({ layout, browse, pageSize }));
-      } catch { /* Session-only preferences still work. */ }
+      try { localStorage.setItem(viewKey, JSON.stringify({ layout, browse, pageSize })); } catch {}
     });
   }
 
@@ -1073,7 +1035,7 @@
     if (pages) {
       if (total > 1) {
         pageSelect.replaceChildren(...Array.from({ length: total }, (_, i) => {
-          const option = el("option", "", (i + 1) + " / " + total);
+          const option = el("option", "", "第 " + (i + 1) + " / " + total + " 页");
           option.value = String(i);
           return option;
         }));
@@ -1084,14 +1046,10 @@
       return;
     }
     if (more.hidden) return;
-    moreButton.firstChild.textContent =
-      "Load " + Math.min(pageSize, matches.length - displayLimit) + " more ";
-    // The button remains usable by keyboard and on browsers without observers.
+    moreButton.firstChild.textContent = "加载更多（+" + Math.min(pageSize, matches.length - displayLimit) + "） ";
     if (browse === "auto" && typeof IntersectionObserver === "function") {
       observer = new IntersectionObserver((entries, source) => {
-        if (source === observer && entries.some(entry => entry.isIntersecting)) {
-          appendCodes(false);
-        }
+        if (source === observer && entries.some(entry => entry.isIntersecting)) appendCodes(false);
       }, { rootMargin: "0px 0px 160px" });
       observer.observe(more);
     }
@@ -1103,15 +1061,15 @@
     const batch = matches.slice(start, start + pageSize);
     displayLimit += batch.length;
     grid.append(...batch.map(createCard));
-    resultCount.textContent = "Showing " + grid.children.length.toLocaleString("en-US") +
-      " of " + matches.length.toLocaleString("en-US") + " codes";
+    resultCount.textContent = "显示 " + grid.children.length.toLocaleString("zh-CN") +
+      " / 共 " + matches.length.toLocaleString("zh-CN") + " 个邀请码";
     updateNavigation();
     const first = grid.children[start];
     if (manual && first) {
       first.tabIndex = -1;
       first.focus({ preventScroll: true });
     }
-    announcer.textContent = "Loaded " + batch.length + " more invite codes.";
+    announcer.textContent = "已再加载 " + batch.length + " 个邀请码。";
   }
 
   function goToPage(index) {
@@ -1142,5 +1100,5 @@
     if (event.key === "Escape" && document.activeElement === searchInput) searchInput.blur();
   });
   initialize();
-  if(typeof window.setInterval==="function")window.setInterval(()=>features.refreshRelativeTimes(grid),60000);
+  if (typeof window.setInterval === "function") window.setInterval(() => features.refreshRelativeTimes(grid), 60000);
 })();

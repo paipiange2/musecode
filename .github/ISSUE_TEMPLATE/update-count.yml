@@ -1,56 +1,27 @@
-name: "↻ Update invite code remaining count (legacy)"
-description: "Legacy fallback. For listed codes, use Update count on the existing code card/Issue."
+name: "↻ 更新邀请码剩余次数"
+description: "码主回报某个已收录邀请码的最新剩余次数。"
 title: "[Count update] "
 body:
-  - type: markdown
-    attributes:
-      value: |
-        **Preferred:** visit https://muse.eplus.dev/#codes, select your existing invite code, and click **Update count**. You will add a comment to its original Issue; no duplicate Issue is needed. Use this legacy form only if the linked Issue cannot be found. GitHub Issues are public.
-        Share only **numbers shown in your own Muse account**, not credentials or private account screenshots.
-        Select the platform of the **listed invite code**, not your own login. Identical usernames on GitHub, Threads, X and Facebook are different identities.
-        GitHub Issue ownership checks can confirm only the cataloged GitHub owner. **Threads, X and Facebook codes require manual owner verification** and will not receive automatic quota PRs.
-        Each code supports at most **30 reported invites**. The maximum is not a default allocation or live balance. Enter only remaining invites (0–30). When the code already has a reviewed actual total, used invites are calculated automatically as total minus remaining. Unknown totals remain unknown. Updates are reviewed before changing the site; counts are dated snapshots, NOT live Muse availability.
   - type: input
     id: invite_code
     attributes:
-      label: Invite code
-      description: "The listed 6-character code (A–Z or 0–9 only; no hyphens) whose count you want to update."
-      placeholder: "DPNIHH"
-    validations:
-      required: true
-  - type: dropdown
-    id: listing_platform
-    attributes:
-      label: Listing platform
-      description: "Choose the platform shown on the invite card. Matching usernames across services do not prove ownership."
-      options:
-        - GitHub
-        - Threads
-        - X (Twitter)
-        - Facebook
-        - Telegram
+      label: 邀请码
+      description: "6 位字母或数字（A–Z、0–9）。"
+      placeholder: "ABC123"
     validations:
       required: true
   - type: input
     id: remaining
     attributes:
-      label: Remaining invites shown by Muse
-      description: "Enter 0–30 shown on your Muse Invite screen. This is the only number required; do not assume all 30 remain."
-      placeholder: "e.g. 25"
+      label: 当前剩余次数（0–30）
+      description: "填写你在 Muse 邀请界面看到的最新剩余次数。"
+      placeholder: "例如：12"
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: Additional context (optional)
-      description: "When did you see the values? No account-sensitive details, tokens or private screenshots."
-      placeholder: "Date and non-sensitive context..."
+      label: 补充说明（可选）
+      placeholder: "观察日期或其他非敏感说明..."
     validations:
       required: false
-  - type: checkboxes
-    id: confirmation
-    attributes:
-      label: Confirmation
-      options:
-        - label: "I confirm that these figures came from a Muse invite screen, not from copy-click counts or guesses."
-          required: true

@@ -1,0 +1,83 @@
+name: Auto-accept Muse invite code issues
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: "invite-issue-ingest"
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      contains(github.event.issue.title, '[Invite]') ||
+      contains(github.event.issue.labels.*.name, 'invite-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Parse and record invite codes
+        id: parse
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_USER_ID: ${{ github.event.issue.user.id }}
+        run: |
+          result="$(node scripts/accept-invite-issue.mjs)"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "Parsed: $result"
+      - name: Validate and push accepted codes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_JSON: ${{ steps.parse.outputs.result }}
+        run: |
+          node -e '
+            const r = JSON.parse(process.env.RESULT_JSON);
+            console.log("Added:", r.addedCodes.length, "Duplicates:", r.duplicates.length);
+          '
+          ADDED_COUNT="$(node -e 'console.log(JSON.parse(process.env.RESULT_JSON).addedCodes.length)')"
+          if [ "$ADDED_COUNT" -gt 0 ]; then
+            node scripts/validate.mjs
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/invite-records/
+            git commit -m "chore(catalog): add invite code(s) from issue #${ISSUE_NUMBER}"
+            git push origin HEAD:main
+            LINKS="$(node -e '
+              const r = JSON.parse(process.env.RESULT_JSON);
+              const lines = r.addedCodes.map(c => `- \`${c}\` → https://paipiange2.github.io/musecode/codes/${c}/`);
+              if (r.duplicates.length) lines.push("", "已跳过重复邀请码：" + r.duplicates.map(c => "`" + c + "`").join("、"));
+              console.log(lines.join("\n"));
+            ')"
+            gh issue comment "$ISSUE_NUMBER" --body "✅ 感谢分享！以下 Muse 邀请码已自动校验并收录到共享池，稍候 1–2 分钟即可在在线站点看到：
+
+          ${LINKS}
+
+          主页地址：https://paipiange2.github.io/musecode/"
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            gh workflow run pages.yml --ref main || true
+          else
+            DUP_COUNT="$(node -e 'console.log(JSON.parse(process.env.RESULT_JSON).duplicates.length)')"
+            if [ "$DUP_COUNT" -gt 0 ]; then
+              DUPS="$(node -e 'console.log(JSON.parse(process.env.RESULT_JSON).duplicates.map(c => "`" + c + "`").join("、"))')"
+              gh issue comment "$ISSUE_NUMBER" --body "ℹ️ 你提交的邀请码（${DUPS}）已经在共享池中存在，无需重复提交。"
+              gh issue close "$ISSUE_NUMBER" --reason "not planned"
+            else
+              gh issue comment "$ISSUE_NUMBER" --body "⚠️ 未能识别到有效的 6 位 Muse 邀请码（仅支持 6 位大写字母或数字，例如 \`ABC123\`）。请编辑本 Issue 补充正确格式的邀请码，系统会自动重新校验收录。"
+            fi
+          fi

@@ -1,36 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f9">
   <script>(()=>{let theme;try{theme=localStorage.getItem("muse.theme.v1")}catch{}if(theme==="system")theme=window.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light";else if(theme!=="dark")theme="light";document.documentElement.setAttribute("data-theme",theme);let accent;try{accent=localStorage.getItem("muse.accent.v1")}catch{}document.documentElement.setAttribute("data-accent",["blue","violet","teal","rose","orange","indigo"].includes(accent)?accent:"blue");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#101827":"#f4f6f9")})()</script>
   <script>document.documentElement.classList.add("is-page-loading");window.setTimeout(() => document.documentElement.classList.remove("is-page-loading"), 9000);</script>
-  <meta name="description" content="Explore community-shared Muse invite codes. Copy a code, report feedback, or contribute your own through GitHub Issues. Independent, free and open source.">
-  <link rel="canonical" href="https://muse.eplus.dev/">
-  <meta property="og:url" content="https://muse.eplus.dev/">
+  <meta name="description" content="免费开源的 Muse AI 邀请码共享池：一键复制可用邀请码，也可以直接输入分享你的邀请码。支持检索、收藏、随机抽码与支持地区查询。">
+  <link rel="canonical" href="https://paipiange2.github.io/musecode/">
+  <meta property="og:url" content="https://paipiange2.github.io/musecode/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Muse Invite Hub — Share the spark">
-  <meta property="og:description" content="A free, community-powered directory of Muse referral and invite codes by ePlus.DEV.">
-  <meta property="og:image" content="https://muse.eplus.dev/assets/social-preview.png">
+  <meta property="og:title" content="Muse 邀请码共享池 — 一键复制与社区互助分享">
+  <meta property="og:description" content="免费开源的 Muse AI 邀请码共享目录：复制可用邀请码，直接输入提交你的邀请码，支持 GitHub 自动收录。">
+  <meta property="og:image" content="https://paipiange2.github.io/musecode/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Muse Invite Hub — share the spark, community invite codes">
-  <meta name="twitter:image" content="https://muse.eplus.dev/assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Muse Invite Hub","url":"https://muse.eplus.dev/","description":"Community-shared Muse invitation codes maintained by ePlus.DEV.","inLanguage":"en"}</script>
-  <title>Muse Invite Hub — Share the spark</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Muse 邀请码共享池","url":"https://paipiange2.github.io/musecode/","description":"免费开源的 Muse AI 社区邀请码共享池。","inLanguage":"zh-CN"}</script>
+  <title>Muse 邀请码共享池 — 一键复制与社区互助</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="./assets/styles.css">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N1MZ8YLNLJ"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-N1MZ8YLNLJ');
-  </script>
   <script src="./assets/directory-features.js" defer></script>
   <script src="./assets/site-ui.js" defer></script>
   <script src="./assets/app.js" defer></script>
@@ -40,41 +30,39 @@
   <script src="./assets/gsap-effects.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#codes">Skip to invite codes</a>
-  <div id="page-skeleton" hidden role="status" aria-label="Loading Muse Invite Hub page"><div class="sr-only">Loading page content…</div>
+  <a class="skip-link" href="#codes">跳至邀请码列表</a>
+  <div id="page-skeleton" hidden role="status" aria-label="正在加载 Muse 邀请码共享池"><div class="sr-only">正在加载页面内容…</div>
 <header class="skel-site-header" aria-hidden="true"><div class="container skel-nav"><div class="skel-brand"><span class="skel-shimmer skel-logo"></span><div class="skel-brand-text"><span class="skel-shimmer " style="width:134px;height:18px"></span><span class="skel-shimmer " style="width:74px;height:8px"></span></div></div><div class="skel-nav-right"><span class="skel-shimmer skel-nav-link" style="width:52px;height:12px"></span><span class="skel-shimmer skel-nav-link" style="width:52px;height:12px"></span><span class="skel-shimmer skel-nav-link" style="width:52px;height:12px"></span><span class="skel-shimmer skel-cta" style="width:110px;height:40px"></span></div></div></header>
-<main class="container skel-home" aria-hidden="true"><section class="skel-hero"><div class="skel-hero-text"><span class="skel-shimmer skel-pill" style="width:162px;height:28px"></span><span class="skel-shimmer skel-title" style="width:86%;height:57px"></span><span class="skel-shimmer " style="width:78%;height:15px"></span><span class="skel-shimmer " style="width:62%;height:15px"></span><div class="skel-buttons"><span class="skel-shimmer skel-btn" style="width:160px;height:44px"></span><span class="skel-shimmer skel-btn" style="width:150px;height:44px"></span></div></div><div class="skel-mascot-wrap"><span class="skel-shimmer skel-mascot"></span></div></section><section class="skel-stats"><div class="skel-stat"><span class="skel-shimmer skel-stat-icon" style="width:44px;height:44px"></span><div><span class="skel-shimmer " style="width:50px;height:28px"></span><span class="skel-shimmer " style="width:110px;height:11px"></span></div></div><div class="skel-stat"><span class="skel-shimmer skel-stat-icon" style="width:44px;height:44px"></span><div><span class="skel-shimmer " style="width:50px;height:28px"></span><span class="skel-shimmer " style="width:110px;height:11px"></span></div></div><div class="skel-stat"><span class="skel-shimmer skel-stat-icon" style="width:44px;height:44px"></span><div><span class="skel-shimmer " style="width:50px;height:28px"></span><span class="skel-shimmer " style="width:110px;height:11px"></span></div></div></section><section class="skel-directory"><div class="skel-dir-title"><div><span class="skel-shimmer " style="width:112px;height:10px"></span><span class="skel-shimmer " style="width:275px;height:34px"></span></div><span class="skel-shimmer " style="width:112px;height:12px"></span></div><div class="skel-toolbar"><span class="skel-shimmer skel-search" style="width:100%;height:48px"></span><span class="skel-shimmer skel-sort" style="width:175px;height:48px"></span></div><span class="skel-shimmer skel-market" style="width:100%;height:47px"></span><div class="skel-filters"><span class="skel-shimmer skel-filter" style="width:96px;height:35px"></span><span class="skel-shimmer skel-filter" style="width:84px;height:35px"></span><span class="skel-shimmer skel-filter" style="width:84px;height:35px"></span><span class="skel-shimmer skel-filter" style="width:84px;height:35px"></span><span class="skel-shimmer skel-filter" style="width:84px;height:35px"></span></div><div class="skel-grid"><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article><article class="skel-card"><span class="skel-shimmer " style="width:73%;height:25px"></span><span class="skel-shimmer " style="width:49%;height:12px"></span><div class="skel-card-mid"><span class="skel-shimmer " style="width:85%;height:11px"></span><span class="skel-shimmer " style="width:68%;height:11px"></span></div><span class="skel-shimmer skel-card-button" style="width:100%;height:40px"></span><div class="skel-card-bottom"><span class="skel-shimmer " style="width:35%;height:9px"></span><span class="skel-shimmer " style="width:37%;height:9px"></span></div></article></div><div class="skel-load-more"><span class="skel-shimmer skel-btn" style="width:190px;height:40px"></span></div><span class="skel-shimmer skel-disclaimer" style="width:52%;height:11px"></span><span class="skel-shimmer skel-help" style="width:100%;height:56px"></span></section></main>
-<footer class="skel-site-footer" aria-hidden="true"><div class="container skel-footer-inner"><div><span class="skel-shimmer " style="width:190px;height:23px"></span><span class="skel-shimmer " style="width:170px;height:12px"></span></div><div class="skel-footer-links"><span class="skel-shimmer " style="width:94px;height:12px"></span><span class="skel-shimmer " style="width:72px;height:12px"></span><span class="skel-shimmer " style="width:90px;height:12px"></span></div></div><div class="container skel-footer-bottom"><span class="skel-shimmer " style="width:200px;height:9px"></span><span class="skel-shimmer " style="width:225px;height:9px"></span></div></footer>
-</div>
+<main class="container skel-home" aria-hidden="true"><section class="skel-hero"><div class="skel-hero-text"><span class="skel-shimmer skel-pill" style="width:162px;height:28px"></span><span class="skel-shimmer skel-title" style="width:86%;height:57px"></span><span class="skel-shimmer " style="width:78%;height:15px"></span><span class="skel-shimmer " style="width:62%;height:15px"></span><div class="skel-buttons"><span class="skel-shimmer skel-btn" style="width:160px;height:44px"></span><span class="skel-shimmer skel-btn" style="width:150px;height:44px"></span></div></div><div class="skel-mascot-wrap"><span class="skel-shimmer skel-mascot"></span></div></section></main>
+  </div>
   <header class="site-header">
     <div class="container nav-shell">
-      <a class="brand" href="./" aria-label="Muse Invite Hub homepage">
+      <a class="brand" href="./" aria-label="Muse 邀请码共享池首页">
         <span class="brand-icon" aria-hidden="true"><img src="./assets/favicon.svg" width="42" height="42" alt=""></span>
-        <span class="brand-type"><strong>Muse Invite Hub</strong><small>COMMUNITY</small></span>
+        <span class="brand-type"><strong>Muse 邀请码</strong><small>社区共享池</small></span>
       </a>
-      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
-        <a href="./" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
-        <a href="./countries/"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> Country map</a>
-        <a href="#about"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> About</a>
-        <a href="https://github.com/ePlus-DEV/muse-invite-hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-        <a href="https://t.me/muse_invite_hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a>
-        <a class="nav-mobile-share" href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> Share code</a>
+      <nav class="nav-links" id="site-nav" aria-label="主导航">
+        <a href="./" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> 首页</a>
+        <a href="./countries/"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> 支持地区</a>
+        <a href="#about"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> 使用说明</a>
+        <a href="https://github.com/paipiange2/musecode" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub 开源</a>
+        <a class="nav-mobile-share" href="https://github.com/paipiange2/musecode/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> 提交邀请码</a>
       </nav>
-      <a class="button button-primary nav-share" href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> Share code</a>
-      <button class="view-button" id="view-button" type="button" aria-label="Appearance" title="Appearance" aria-haspopup="dialog" aria-controls="view-dialog" data-nav-dialog-trigger hidden><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
-      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <a class="button button-primary nav-share" href="https://github.com/paipiange2/musecode/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> 提交邀请码</a>
+      <button class="view-button" id="view-button" type="button" aria-label="外观与浏览设置" title="外观与浏览设置" aria-haspopup="dialog" aria-controls="view-dialog" data-nav-dialog-trigger hidden><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
   </header>
   <main>
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow"><i class="fa-solid fa-users" aria-hidden="true"></i> Community project</p>
-        <h1 id="hero-title">Muse AI Invite Hub</h1>
-        <p class="hero-intro">Discover, copy and share Muse AI invite codes with the community.</p>
+        <p class="eyebrow"><i class="fa-solid fa-users" aria-hidden="true"></i> 开源社区互助</p>
+        <h1 id="hero-title">Muse AI 邀请码共享池</h1>
+        <p class="hero-intro">一键复制社区分享的 Muse AI 邀请码，也可以直接在页面输入并分享你自己的邀请码。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> Share your code</a>
-          <a class="button button-outlined" href="https://github.com/ePlus-DEV/muse-invite-hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
-          <a class="button button-outlined" href="https://t.me/muse_invite_hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram alerts</a>
+          <a class="button button-primary" href="#quick-submit" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> 输入 / 提交邀请码</a>
+          <a class="button button-outlined" href="#codes"><i class="fa-regular fa-copy" aria-hidden="true"></i> 浏览并复制邀请码</a>
+          <a class="button button-outlined" href="https://github.com/paipiange2/musecode" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub 仓库</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -92,77 +80,72 @@
       </div>
     </section>
 
-    <section class="overview container" aria-label="Community statistics">
+    <section class="overview container" aria-label="社区统计">
       <div class="overview-shell">
-        <div class="overview-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><strong id="stat-total">—</strong><span>Invite Codes Shared</span></div></div>
-        <div class="overview-stat"><i class="fa-solid fa-users" aria-hidden="true"></i><div><strong id="stat-contributors">—</strong><span>Community Contributors</span></div></div>
-        <div class="overview-stat"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><div><strong id="stat-weekly">—</strong><span>Codes Added in 7 Days</span></div></div>
-        <div class="overview-stat"><i class="fa-solid fa-coins" aria-hidden="true"></i><div><strong id="stat-tokens">—</strong><span>Potential AI Tokens · reported</span></div></div>
+        <div class="overview-stat"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><strong id="stat-total">—</strong><span>累计收录邀请码</span></div></div>
+        <div class="overview-stat"><i class="fa-solid fa-users" aria-hidden="true"></i><div><strong id="stat-contributors">—</strong><span>社区分享者</span></div></div>
+        <div class="overview-stat"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><div><strong id="stat-weekly">—</strong><span>近 7 天新增</span></div></div>
+        <div class="overview-stat"><i class="fa-solid fa-coins" aria-hidden="true"></i><div><strong id="stat-tokens">—</strong><span>潜在 AI 词元额度（估算）</span></div></div>
       </div>
-      <p class="overview-note">Community-reported availability; rewards are not guaranteed.</p>
-      <details class="overview-note"><summary>How we calculate these numbers</summary>
-      <p class="overview-note">The 7-day count includes codes added today and during the previous six calendar days (UTC).</p>
-      <p class="overview-note" id="stat-token-context" role="status" aria-live="polite">Token potential uses only dated owner reports. Other codes display an unverified 30/30 policy default, not a live or confirmed remaining balance.</p>
-      <p class="overview-source">At the <a href="https://x.com/Muse/status/2100268557229531376" target="_blank" rel="noopener noreferrer">announced 1 billion tokens per eligible redemption</a> (new-user reward only). Counts are dated community reports, not live availability or guaranteed rewards.</p>
+      <p class="overview-note">数据来源于社区汇报，实际兑换与奖励资格以 Muse 官方为准。</p>
+      <details class="overview-note"><summary>查看统计口径说明</summary>
+        <p class="overview-note">近 7 天新增按 UTC 自然日统计。</p>
+        <p class="overview-note" id="stat-token-context" role="status" aria-live="polite">仅统计有日期的码主剩余次数汇报，未汇报的默认 30/30 估算值不计入。</p>
+        <p class="overview-source">按照 <a href="https://x.com/Muse/status/2100268557229531376" target="_blank" rel="noopener noreferrer">Muse 官方公告的每次合规新用户兑换 10 亿词元</a>估算（仅新用户侧，不重复计算邀请人奖励）。</p>
       </details>
-      <div class="channel-banner">
-        <i class="fa-brands fa-telegram" aria-hidden="true"></i>
-        <div><strong>Never miss a new Muse invite code</strong><span>Get new-code alerts on our Telegram channel.</span></div>
-        <a class="button button-primary" href="https://t.me/muse_invite_hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Join channel</a>
-      </div>
     </section>
 
     <section class="directory container" id="codes" aria-labelledby="directory-title">
       <dialog class="view-dialog" id="view-dialog" aria-labelledby="view-title">
         <form method="dialog">
           <div class="view-heading">
-            <h2 id="view-title">Appearance</h2>
-            <button type="submit" aria-label="Close">×</button>
+            <h2 id="view-title">外观与浏览设置</h2>
+            <button type="submit" aria-label="关闭">×</button>
           </div>
-          <div class="view-tabs" role="tablist" aria-label="Appearance settings" hidden>
-            <button id="view-tab-style" type="button" role="tab" aria-controls="view-panel-style" aria-selected="true" tabindex="0"><i class="fa-solid fa-palette" aria-hidden="true"></i> Style</button>
-            <button id="view-tab-browse" type="button" role="tab" aria-controls="view-panel-browse" aria-selected="false" tabindex="-1"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Browse</button>
+          <div class="view-tabs" role="tablist" aria-label="界面设置分类" hidden>
+            <button id="view-tab-style" type="button" role="tab" aria-controls="view-panel-style" aria-selected="true" tabindex="0"><i class="fa-solid fa-palette" aria-hidden="true"></i> 外观风格</button>
+            <button id="view-tab-browse" type="button" role="tab" aria-controls="view-panel-browse" aria-selected="false" tabindex="-1"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> 浏览方式</button>
           </div>
           <div class="view-body">
             <div id="view-panel-style" role="tabpanel" aria-labelledby="view-tab-style">
               <fieldset>
-                <legend>Theme</legend>
+                <legend>主题模式</legend>
                 <div class="theme-options">
-                  <label><input type="radio" name="theme" value="light" checked><i class="fa-solid fa-sun" aria-hidden="true"></i> Light</label>
-                  <label><input type="radio" name="theme" value="dark"><i class="fa-solid fa-moon" aria-hidden="true"></i> Dark</label>
-                  <label><input type="radio" name="theme" value="system"><i class="fa-solid fa-display" aria-hidden="true"></i> System</label>
+                  <label><input type="radio" name="theme" value="light" checked><i class="fa-solid fa-sun" aria-hidden="true"></i> 浅色</label>
+                  <label><input type="radio" name="theme" value="dark"><i class="fa-solid fa-moon" aria-hidden="true"></i> 深色</label>
+                  <label><input type="radio" name="theme" value="system"><i class="fa-solid fa-display" aria-hidden="true"></i> 跟随系统</label>
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Accent color</legend>
+                <legend>强调色</legend>
                 <div class="accent-options">
-                  <label><input type="radio" name="accent" value="blue" checked><span class="accent-swatch" data-color="blue" aria-hidden="true"></span>Blue</label>
-                  <label><input type="radio" name="accent" value="violet"><span class="accent-swatch" data-color="violet" aria-hidden="true"></span>Violet</label>
-                  <label><input type="radio" name="accent" value="teal"><span class="accent-swatch" data-color="teal" aria-hidden="true"></span>Teal</label>
-                  <label><input type="radio" name="accent" value="rose"><span class="accent-swatch" data-color="rose" aria-hidden="true"></span>Rose</label>
-                  <label><input type="radio" name="accent" value="orange"><span class="accent-swatch" data-color="orange" aria-hidden="true"></span>Orange</label>
-                  <label><input type="radio" name="accent" value="indigo"><span class="accent-swatch" data-color="indigo" aria-hidden="true"></span>Indigo</label>
+                  <label><input type="radio" name="accent" value="blue" checked><span class="accent-swatch" data-color="blue" aria-hidden="true"></span>蔚蓝</label>
+                  <label><input type="radio" name="accent" value="violet"><span class="accent-swatch" data-color="violet" aria-hidden="true"></span>紫罗兰</label>
+                  <label><input type="radio" name="accent" value="teal"><span class="accent-swatch" data-color="teal" aria-hidden="true"></span>青绿</label>
+                  <label><input type="radio" name="accent" value="rose"><span class="accent-swatch" data-color="rose" aria-hidden="true"></span>玫红</label>
+                  <label><input type="radio" name="accent" value="orange"><span class="accent-swatch" data-color="orange" aria-hidden="true"></span>暖橙</label>
+                  <label><input type="radio" name="accent" value="indigo"><span class="accent-swatch" data-color="indigo" aria-hidden="true"></span>靛蓝</label>
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Layout</legend>
+                <legend>卡片布局</legend>
                 <div class="view-options">
                   <label><span class="view-thumbnail classic-thumb" aria-hidden="true"></span>
-                    <input type="radio" name="layout" value="classic" checked> Classic</label>
+                    <input type="radio" name="layout" value="classic" checked> 经典网格</label>
                   <label><span class="view-thumbnail ticket-thumb" aria-hidden="true"></span>
-                    <input type="radio" name="layout" value="ticket"> Ticket</label>
+                    <input type="radio" name="layout" value="ticket"> 抽码票据</label>
                 </div>
               </fieldset>
             </div>
             <div id="view-panel-browse" role="tabpanel" aria-labelledby="view-tab-browse">
               <fieldset>
-                <legend>Browse codes</legend>
+                <legend>翻页模式</legend>
                 <div class="browse-options">
-                  <label><input type="radio" name="browse" value="more" checked><i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>Load more</span></label>
-                  <label><input type="radio" name="browse" value="pages"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Pagination</span></label>
-                  <label><input type="radio" name="browse" value="auto"><i class="fa-solid fa-infinity" aria-hidden="true"></i><span>Auto-scroll</span></label>
+                  <label><input type="radio" name="browse" value="more" checked><i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>加载更多</span></label>
+                  <label><input type="radio" name="browse" value="pages"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>分页切换</span></label>
+                  <label><input type="radio" name="browse" value="auto"><i class="fa-solid fa-infinity" aria-hidden="true"></i><span>自动滚动</span></label>
                 </div>
-                <label class="view-page-size" for="view-page-size">Codes at a time
+                <label class="view-page-size" for="view-page-size">每页显示数量
                   <select id="view-page-size" name="pageSize">
                     <option value="12" selected>12</option>
                     <option value="24">24</option>
@@ -174,200 +157,222 @@
             </div>
           </div>
           <div class="view-heading view-actions">
-            <button type="submit" class="button button-primary">Done</button>
+            <button type="submit" class="button button-primary">完成</button>
           </div>
         </form>
       </dialog>
+
+      <div class="quick-submit-card" id="quick-submit">
+        <div class="quick-submit-head">
+          <h3><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> 输入并分享你的 Muse 邀请码</h3>
+          <span>支持 6 位字母/数字（可填多个），可立即加入本机码池或一键提交全站自动收录</span>
+        </div>
+        <form class="submit-code-form" id="inline-submit-form" data-submit-code-form novalidate>
+          <div class="submit-inline-grid">
+            <label class="submit-field">
+              <span>邀请码（6 位 A–Z / 0–9，必填）</span>
+              <input type="text" name="code" placeholder="输入邀请码，例如 ABC123" autocomplete="off" spellcheck="false" maxlength="120" required>
+            </label>
+            <label class="submit-field">
+              <span>剩余次数（可选，0–30）</span>
+              <input type="number" name="remaining" min="0" max="30" inputmode="numeric" placeholder="例如：20">
+            </label>
+            <label class="submit-field">
+              <span>备注说明（可选）</span>
+              <input type="text" name="note" maxlength="120" placeholder="例如：刚注册的新码，欢迎互助">
+            </label>
+          </div>
+          <p class="submit-form-status" data-submit-status role="status" aria-live="polite"></p>
+          <div class="submit-form-actions">
+            <button type="button" class="button button-primary" data-submit-action="local"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 立即加入本机码池</button>
+            <button type="button" class="button button-outlined" data-submit-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> 提交到全站共享池（GitHub 自动收录）</button>
+          </div>
+        </form>
+      </div>
+
       <div class="directory-heading">
-        <div><p class="section-kicker">THE DIRECTORY</p><h2 id="directory-title">Find your invitation<span class="heading-period">.</span></h2></div>
-        <span class="results-count" id="result-count">Loading invitations…</span>
+        <div><p class="section-kicker">邀请码目录</p><h2 id="directory-title">挑选并一键复制邀请码<span class="heading-period">。</span></h2></div>
+        <span class="results-count" id="result-count">正在加载邀请码…</span>
       </div>
       <div class="directory-toolbar">
-        <label class="search-field" for="code-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="code-search" type="search" placeholder="Search by code or contributor…" autocomplete="off"><kbd class="shortcut-hint">/</kbd></label>
+        <label class="search-field" for="code-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="code-search" type="search" placeholder="搜索邀请码、分享者或备注…" autocomplete="off"><kbd class="shortcut-hint">/</kbd></label>
         <div class="sort-field">
           <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
-          <span id="sort-label">Sort</span>
+          <span id="sort-label">排序</span>
           <div class="sort-dropdown">
-            <button type="button" class="sort-trigger" id="sort-trigger" aria-haspopup="menu" aria-controls="sort-menu" aria-expanded="false" aria-labelledby="sort-label sort-current" data-tooltip="Sort the directory. Featured listings stay pinned at the top.">
-              <span id="sort-current">Newest first</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            <button type="button" class="sort-trigger" id="sort-trigger" aria-haspopup="menu" aria-controls="sort-menu" aria-expanded="false" aria-labelledby="sort-label sort-current" data-tooltip="按时间或字母排序，本机添加与置顶码保持在最前。">
+              <span id="sort-current">最新优先</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
-            <div class="sort-menu" id="sort-menu" role="menu" aria-label="Sort invite codes" hidden>
-              <button type="button" class="sort-option" role="menuitemradio" data-sort="newest" aria-checked="true" tabindex="-1">Newest first<i class="fa-solid fa-check" aria-hidden="true"></i></button>
-              <button type="button" class="sort-option" role="menuitemradio" data-sort="updated" aria-checked="false" tabindex="-1" data-tooltip="Latest recorded listing, usage report or catalog check. Not a live Muse status.">Recently updated<i class="fa-solid fa-check" aria-hidden="true"></i></button>
-              <button type="button" class="sort-option" role="menuitemradio" data-sort="oldest" aria-checked="false" tabindex="-1">Oldest first<i class="fa-solid fa-check" aria-hidden="true"></i></button>
-              <button type="button" class="sort-option" role="menuitemradio" data-sort="code" aria-checked="false" tabindex="-1">Code A–Z<i class="fa-solid fa-check" aria-hidden="true"></i></button>
+            <div class="sort-menu" id="sort-menu" role="menu" aria-label="邀请码排序方式" hidden>
+              <button type="button" class="sort-option" role="menuitemradio" data-sort="newest" aria-checked="true" tabindex="-1">最新优先<i class="fa-solid fa-check" aria-hidden="true"></i></button>
+              <button type="button" class="sort-option" role="menuitemradio" data-sort="updated" aria-checked="false" tabindex="-1">最近更新<i class="fa-solid fa-check" aria-hidden="true"></i></button>
+              <button type="button" class="sort-option" role="menuitemradio" data-sort="oldest" aria-checked="false" tabindex="-1">最早优先<i class="fa-solid fa-check" aria-hidden="true"></i></button>
+              <button type="button" class="sort-option" role="menuitemradio" data-sort="code" aria-checked="false" tabindex="-1">按字母 A–Z<i class="fa-solid fa-check" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>
       </div>
+
       <section class="availability-section" id="availability" aria-labelledby="availability-title">
         <details class="availability-disclosure">
           <summary>
             <span class="availability-summary-main">
               <span class="availability-symbol" aria-hidden="true"><i class="fa-solid fa-earth-americas"></i></span>
               <span class="availability-heading">
-                <strong id="availability-title">Where is Muse available?</strong>
-                <span class="availability-count">25 supported markets · Updated 18 Dec 2026</span>
+                <strong id="availability-title">哪些国家/地区支持 Muse？</strong>
+                <span class="availability-count">25 个已开放市场（共覆盖 51 国/地区）· 更新于 2026-12-18</span>
               </span>
             </span>
             <span class="availability-summary-end">
-              <span class="availability-flags" aria-hidden="true"><img src="./assets/flags/il.svg" width="24" height="18" alt=""><img src="./assets/flags/in.svg" width="24" height="18" alt=""><img src="./assets/flags/bh.svg" width="24" height="18" alt=""><img src="./assets/flags/om.svg" width="24" height="18" alt=""><b>+21</b></span>
+              <span class="availability-flags" aria-hidden="true"><img src="./assets/flags/il.svg" width="24" height="18" alt=""><img src="./assets/flags/in.svg" width="24" height="18" alt=""><img src="./assets/flags/jp.svg" width="24" height="18" alt=""><img src="./assets/flags/hk.svg" width="24" height="18" alt=""><b>+21</b></span>
               <i class="fa-solid fa-chevron-down availability-chevron" aria-hidden="true"></i>
             </span>
           </summary>
           <div class="availability-content">
             <div class="market-tools">
-              <label class="market-search" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" aria-label="Find a country or region" placeholder="Find a country or region" autocomplete="off"></label>
+              <label class="market-search" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" aria-label="查找国家或地区" placeholder="查找国家或地区（如 日本、香港、US）" autocomplete="off"></label>
               <span class="market-results" role="status"></span>
-              <p class="availability-map-link"><a class="button button-outlined" href="./countries/" aria-label="Explore interactive country map"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span class="market-map-label-full">Explore interactive country map</span><span class="market-map-label-short">Map</span><i class="fa-solid fa-arrow-right market-map-arrow" aria-hidden="true"></i></a></p>
+              <p class="availability-map-link"><a class="button button-outlined" href="./countries/" aria-label="查看交互式全球地区地图"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span class="market-map-label-full">查看全球地区交互地图</span><span class="market-map-label-short">地图</span><i class="fa-solid fa-arrow-right market-map-arrow" aria-hidden="true"></i></a></p>
             </div>
-            <p class="availability-intro">As of <time datetime="2026-12-18">18 Dec 2026</time>, Muse has rolled out in 24 individual markets and the European Union (27 member states). Account eligibility varies.</p>
+            <p class="availability-intro">截至 <time datetime="2026-12-18">2026 年 12 月 18 日</time>，Muse 已在 24 个独立市场及欧盟 27 国上线。邀请码无法绕过官方地区限制。</p>
             <ul class="availability-market-list" id="availability-market-list">
-              <li data-country="US"><span class="availability-market"><img class="availability-flag" src="./assets/flags/us.svg" width="24" height="18" alt="">United States</span><span class="availability-date"><time datetime="2026-09-08">8 Sep 2026</time></span><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" target="_blank" rel="noopener noreferrer" aria-label="Meta launch announcement for United States">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="CA"><span class="availability-market"><img class="availability-flag" src="./assets/flags/ca.svg" width="24" height="18" alt="">Canada</span><span class="availability-date"><time datetime="2026-09-29">Confirmed by 29 Sep 2026</time></span><a href="https://about.fb.com/news/2026/09/introducing-muse-small-business/" target="_blank" rel="noopener noreferrer" aria-label="Meta confirmation for Canada">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="JP"><span class="availability-market"><img class="availability-flag" src="./assets/flags/jp.svg" width="24" height="18" alt="">Japan</span><span class="availability-date"><time datetime="2026-10-23">23 Oct 2026</time></span><a href="https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/" target="_blank" rel="noopener noreferrer" aria-label="Meta Japan announcement for Japan">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="SG"><span class="availability-market"><img class="availability-flag" src="./assets/flags/sg.svg" width="24" height="18" alt="">Singapore</span><span class="availability-date"><time datetime="2026-10-27">27 Oct 2026</time></span><a href="https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/" target="_blank" rel="noopener noreferrer" aria-label="Meta Singapore announcement for Singapore">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="MX"><span class="availability-market"><img class="availability-flag" src="./assets/flags/mx.svg" width="24" height="18" alt="">Mexico</span><span class="availability-date"><time datetime="2026-11-05">5 Nov 2026</time></span><a href="https://about.fb.com/ltam/news/2026/09/presentamos-muse-el-primer-agente-de-ia-personal-del-mundo-creado-para-todos/" target="_blank" rel="noopener noreferrer" aria-label="Meta Mexico launch update for Mexico">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="AU"><span class="availability-market"><img class="availability-flag" src="./assets/flags/au.svg" width="24" height="18" alt="">Australia</span><span class="availability-date"><time datetime="2026-11-17">17 Nov 2026</time></span><a href="https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/" target="_blank" rel="noopener noreferrer" aria-label="Meta Australia launch announcement">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="GB"><span class="availability-market"><img class="availability-flag" src="./assets/flags/gb.svg" width="24" height="18" alt="">United Kingdom</span><span class="availability-date"><time datetime="2026-11-24">24 Nov 2026</time></span><a href="https://www.thesun.co.uk/tech/41117674/meta-muse-uk-ai-agent-app/" target="_blank" rel="noopener noreferrer" aria-label="UK launch coverage with Meta executive interview">Launch source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="BR"><span class="availability-market"><img class="availability-flag" src="./assets/flags/br.svg" width="24" height="18" alt="">Brazil</span><span class="availability-date"><time datetime="2026-12-03">3 Dec 2026</time></span><a href="https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/" target="_blank" rel="noopener noreferrer">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="CH"><span class="availability-market"><img class="availability-flag" src="./assets/flags/ch.svg" width="24" height="18" alt="">Switzerland</span><span class="availability-date"><time datetime="2026-12-07">7 Dec 2026</time></span><a href="https://en.hespress.com/150703-metas-muse-launches-in-eu.html" target="_blank" rel="noopener noreferrer">AFP / Meta <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="TW"><span class="availability-market"><img class="availability-flag" src="./assets/flags/tw.svg" width="24" height="18" alt="">Taiwan</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130781897156403306" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="KR"><span class="availability-market"><img class="availability-flag" src="./assets/flags/kr.svg" width="24" height="18" alt="">South Korea</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130780735736807506" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="NZ"><span class="availability-market"><img class="availability-flag" src="./assets/flags/nz.svg" width="24" height="18" alt="">New Zealand</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130783056785232035" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="HK"><span class="availability-market"><img class="availability-flag" src="./assets/flags/hk.svg" width="24" height="18" alt="">Hong Kong</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130847074552103313" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="NO"><span class="availability-market"><img class="availability-flag" src="./assets/flags/no.svg" width="24" height="18" alt="">Norway</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922773182923013" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="IS"><span class="availability-market"><img class="availability-flag" src="./assets/flags/is.svg" width="24" height="18" alt="">Iceland</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130924056975478895" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="LI"><span class="availability-market"><img class="availability-flag" src="./assets/flags/li.svg" width="24" height="18" alt="">Liechtenstein</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130924056975478895" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="AE"><span class="availability-market"><img class="availability-flag" src="./assets/flags/ae.svg" width="24" height="18" alt="">United Arab Emirates</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="SA"><span class="availability-market"><img class="availability-flag" src="./assets/flags/sa.svg" width="24" height="18" alt="">Saudi Arabia</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="QA"><span class="availability-market"><img class="availability-flag" src="./assets/flags/qa.svg" width="24" height="18" alt="">Qatar</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="KW"><span class="availability-market"><img class="availability-flag" src="./assets/flags/kw.svg" width="24" height="18" alt="">Kuwait</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="OM"><span class="availability-market"><img class="availability-flag" src="./assets/flags/om.svg" width="24" height="18" alt="">Oman</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="BH"><span class="availability-market"><img class="availability-flag" src="./assets/flags/bh.svg" width="24" height="18" alt="">Bahrain</span><span class="availability-date"><time datetime="2026-12-10">10 Dec 2026</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">Muse on X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="IN"><span class="availability-market"><img class="availability-flag" src="./assets/flags/in.svg" width="24" height="18" alt="">India</span><span class="availability-date"><time datetime="2026-12-16">16 Dec 2026</time></span><a href="https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/" target="_blank" rel="noopener noreferrer">Meta source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="IL"><span class="availability-market"><img class="availability-flag" src="./assets/flags/il.svg" width="24" height="18" alt="">Israel</span><span class="availability-date"><time datetime="2026-12-17">17 Dec 2026</time></span><a href="https://www.calcalistech.com/ctechnews/article/rjcfqzwb7g" target="_blank" rel="noopener noreferrer">CTech <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-              <li data-country="EU"><span class="availability-market" data-members="Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden"><img class="availability-flag" src="./assets/flags/eu.svg" width="24" height="18" alt="">European Union (27)</span><span class="availability-date"><time datetime="2026-12-07">7 Dec 2026</time></span><a href="https://www.reuters.com/technology/meta-launches-muse-ai-agent-eu-2026-12-07/" target="_blank" rel="noopener noreferrer">Reuters / Meta <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="US"><span class="availability-market"><img class="availability-flag" src="./assets/flags/us.svg" width="24" height="18" alt="">美国 (US)</span><span class="availability-date"><time datetime="2026-09-08">2026-09-08</time></span><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="CA"><span class="availability-market"><img class="availability-flag" src="./assets/flags/ca.svg" width="24" height="18" alt="">加拿大 (CA)</span><span class="availability-date"><time datetime="2026-09-29">2026-09-29</time></span><a href="https://about.fb.com/news/2026/09/introducing-muse-small-business/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="JP"><span class="availability-market"><img class="availability-flag" src="./assets/flags/jp.svg" width="24" height="18" alt="">日本 (JP)</span><span class="availability-date"><time datetime="2026-10-23">2026-10-23</time></span><a href="https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="SG"><span class="availability-market"><img class="availability-flag" src="./assets/flags/sg.svg" width="24" height="18" alt="">新加坡 (SG)</span><span class="availability-date"><time datetime="2026-10-27">2026-10-27</time></span><a href="https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="MX"><span class="availability-market"><img class="availability-flag" src="./assets/flags/mx.svg" width="24" height="18" alt="">墨西哥 (MX)</span><span class="availability-date"><time datetime="2026-11-05">2026-11-05</time></span><a href="https://about.fb.com/ltam/news/2026/09/presentamos-muse-el-primer-agente-de-ia-personal-del-mundo-creado-para-todos/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="AU"><span class="availability-market"><img class="availability-flag" src="./assets/flags/au.svg" width="24" height="18" alt="">澳大利亚 (AU)</span><span class="availability-date"><time datetime="2026-11-17">2026-11-17</time></span><a href="https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="GB"><span class="availability-market"><img class="availability-flag" src="./assets/flags/gb.svg" width="24" height="18" alt="">英国 (GB)</span><span class="availability-date"><time datetime="2026-11-24">2026-11-24</time></span><a href="https://www.thesun.co.uk/tech/41117674/meta-muse-uk-ai-agent-app/" target="_blank" rel="noopener noreferrer">媒体报道 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="BR"><span class="availability-market"><img class="availability-flag" src="./assets/flags/br.svg" width="24" height="18" alt="">巴西 (BR)</span><span class="availability-date"><time datetime="2026-12-03">2026-12-03</time></span><a href="https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="CH"><span class="availability-market"><img class="availability-flag" src="./assets/flags/ch.svg" width="24" height="18" alt="">瑞士 (CH)</span><span class="availability-date"><time datetime="2026-12-07">2026-12-07</time></span><a href="https://en.hespress.com/150703-metas-muse-launches-in-eu.html" target="_blank" rel="noopener noreferrer">AFP / Meta <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="TW"><span class="availability-market"><img class="availability-flag" src="./assets/flags/tw.svg" width="24" height="18" alt="">中国台湾 (TW)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130781897156403306" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="KR"><span class="availability-market"><img class="availability-flag" src="./assets/flags/kr.svg" width="24" height="18" alt="">韩国 (KR)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130780735736807506" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="NZ"><span class="availability-market"><img class="availability-flag" src="./assets/flags/nz.svg" width="24" height="18" alt="">新西兰 (NZ)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130783056785232035" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="HK"><span class="availability-market"><img class="availability-flag" src="./assets/flags/hk.svg" width="24" height="18" alt="">中国香港 (HK)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130847074552103313" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="NO"><span class="availability-market"><img class="availability-flag" src="./assets/flags/no.svg" width="24" height="18" alt="">挪威 (NO)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922773182923013" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="IS"><span class="availability-market"><img class="availability-flag" src="./assets/flags/is.svg" width="24" height="18" alt="">冰岛 (IS)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130924056975478895" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="LI"><span class="availability-market"><img class="availability-flag" src="./assets/flags/li.svg" width="24" height="18" alt="">列支敦士登 (LI)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130924056975478895" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="AE"><span class="availability-market"><img class="availability-flag" src="./assets/flags/ae.svg" width="24" height="18" alt="">阿联酋 (AE)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="SA"><span class="availability-market"><img class="availability-flag" src="./assets/flags/sa.svg" width="24" height="18" alt="">沙特阿拉伯 (SA)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="QA"><span class="availability-market"><img class="availability-flag" src="./assets/flags/qa.svg" width="24" height="18" alt="">卡塔尔 (QA)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="KW"><span class="availability-market"><img class="availability-flag" src="./assets/flags/kw.svg" width="24" height="18" alt="">科威特 (KW)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="OM"><span class="availability-market"><img class="availability-flag" src="./assets/flags/om.svg" width="24" height="18" alt="">阿曼 (OM)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="BH"><span class="availability-market"><img class="availability-flag" src="./assets/flags/bh.svg" width="24" height="18" alt="">巴林 (BH)</span><span class="availability-date"><time datetime="2026-12-10">2026-12-10</time></span><a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">官方 X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="IN"><span class="availability-market"><img class="availability-flag" src="./assets/flags/in.svg" width="24" height="18" alt="">印度 (IN)</span><span class="availability-date"><time datetime="2026-12-16">2026-12-16</time></span><a href="https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/" target="_blank" rel="noopener noreferrer">Meta 公告 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="IL"><span class="availability-market"><img class="availability-flag" src="./assets/flags/il.svg" width="24" height="18" alt="">以色列 (IL)</span><span class="availability-date"><time datetime="2026-12-17">2026-12-17</time></span><a href="https://www.calcalistech.com/ctechnews/article/rjcfqzwb7g" target="_blank" rel="noopener noreferrer">CTech <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              <li data-country="EU"><span class="availability-market" data-members="Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden"><img class="availability-flag" src="./assets/flags/eu.svg" width="24" height="18" alt="">欧盟 27 国 (EU)</span><span class="availability-date"><time datetime="2026-12-07">2026-12-07</time></span><a href="https://www.reuters.com/technology/meta-launches-muse-ai-agent-eu-2026-12-07/" target="_blank" rel="noopener noreferrer">路透社 / Meta <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
             </ul>
-            <button type="button" class="market-list-toggle" aria-controls="availability-market-list" aria-expanded="false" hidden>Show all markets</button>
-            <p class="availability-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Vietnam is not among these announced launch markets. An invite code does not override geographic restrictions or guarantee signup or rewards. <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">Check your eligibility with Muse <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>.</span></p>
-            <details class="market-evidence">
-              <summary>Launch notes &amp; additional sources</summary>
-              <p class="availability-note">Israel launched on 17 December for adults aged 18 and over. <a href="https://www.israelnationalnews.com/news/438910" target="_blank" rel="noopener noreferrer">Israel National News</a></p>
-            <p class="availability-note">The <a href="https://x.com/Muse/status/2131486894445736234" target="_blank" rel="noopener noreferrer">11 Dec official Muse rollout recap</a> documents the earlier expansion. India launched on 16 December (local date), initially on iOS and WhatsApp; Android is coming later. <a href="https://www.reuters.com/world/india/meta-launches-muse-ai-agent-india-days-after-booting-rival-agents-off-whatsapp-2026-12-16/" target="_blank" rel="noopener noreferrer">Reuters — India launch</a>. <a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank" rel="noopener noreferrer">Meta EU launch announcement</a>.</p>
-            <p class="availability-note"><strong>EU expansion:</strong> EU-wide rollout confirmed by Meta to Reuters on 7 December 2026 for adults (18+) on iOS, Android and muse.ai. The 27 member states are Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden. This is regional launch evidence, not individual country or account testing. Non-EU European countries are not implied. <a href="https://european-union.europa.eu/principles-countries-history/eu-countries_en" target="_blank" rel="noopener noreferrer">EU member list</a> · <a href="https://www.macrumors.com/2026/12/07/meta-muse-ai-agent-ios-app-eu/" target="_blank" rel="noopener noreferrer">MacRumors</a>.</p>
-            <p class="availability-note">UK launch sources: <a href="https://www.theguardian.com/technology/2026/nov/24/meta-launches-muse-uk-ai-agent-do-christmas-shopping" target="_blank" rel="noopener noreferrer">The Guardian</a> · <a href="https://www.thetimes.com/uk/technology-uk/article/meta-muse-ai-agent-pk020505v" target="_blank" rel="noopener noreferrer">The Times</a> · <a href="https://www.threads.com/@muse/post/DgHSJbukY4c" target="_blank" rel="noopener noreferrer">Muse on Threads (community-supplied link)</a>.</p>
-            <p class="availability-note">Brazil launch corroboration: <a href="https://www.uol.com.br/tilt/noticias/redacao/2026/12/03/meta-muse-brasil.ghtm">UOL</a>. Switzerland is documented separately from the EU: <a href="https://www.watson.ch/digital/datenschutz/223230983-meta-bringt-persoenlichen-ki-assistenten-muse-in-die-schweiz" target="_blank" rel="noopener noreferrer">Swiss launch coverage (awp/sda/dpa)</a>.</p>
-            <p class="availability-note">Muse announced launches in Taiwan, South Korea, New Zealand and Hong Kong on 10 December 2026 (local market dates). <a href="https://www.inside.com.tw/article/43131-meta-muse-taiwan-hands-on-free-cloud-computer-agent" target="_blank" rel="noopener noreferrer">INSIDE</a> also reported successful registration in Taiwan; <a href="https://www.digitaltoday.co.kr/en/view/137309/meta-muse-launches-in-south-korea-intensifying-ai-agent-race" target="_blank" rel="noopener noreferrer">Digital Today</a> covered the South Korea launch. Account eligibility may vary.</p>
-            <p class="availability-note">On 10 December, Muse also announced rollout in <a href="https://x.com/Muse/status/2130922773182923013" target="_blank" rel="noopener noreferrer">Norway</a>, <a href="https://x.com/Muse/status/2130924056975478895" target="_blank" rel="noopener noreferrer">Iceland and Liechtenstein</a>, and <a href="https://x.com/Muse/status/2130922118519128415" target="_blank" rel="noopener noreferrer">six Gulf countries</a>. These are separately announced markets, not part of the EU regional count.</p>
-            </details>
+            <button type="button" class="market-list-toggle" aria-controls="availability-market-list" aria-expanded="false" hidden>展开全部地区</button>
+            <p class="availability-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>地区上线记录仅供参考，具体账号注册和兑换资格请以 <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">Muse 官网 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> 为准。</span></p>
           </div>
         </details>
       </section>
-      <div class="availability-filters" role="group" aria-label="Filter by reported invite availability">
-        <button type="button" class="availability-filter is-active" data-availability="not-exhausted" aria-pressed="true">Not reported exhausted</button>
-        <button type="button" class="availability-filter" data-availability="all" aria-pressed="false">All codes</button>
-        <button type="button" class="availability-filter" data-availability="reported" aria-pressed="false">Owner reported</button>
-        <button type="button" class="availability-filter" data-availability="exhausted" aria-pressed="false"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Exhausted <span id="exhausted-count">0</span></button>
+
+      <div class="availability-filters" role="group" aria-label="按可用状态筛选">
+        <button type="button" class="availability-filter is-active" data-availability="not-exhausted" aria-pressed="true">未汇报用尽</button>
+        <button type="button" class="availability-filter" data-availability="all" aria-pressed="false">全部邀请码</button>
+        <button type="button" class="availability-filter" data-availability="reported" aria-pressed="false">有码主汇报</button>
+        <button type="button" class="availability-filter" data-availability="exhausted" aria-pressed="false"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> 已用尽 <span id="exhausted-count">0</span></button>
       </div>
-      <p class="availability-filter-note">Exhausted means a dated report of zero remaining invites. Other codes may still have unknown availability.</p>
-      <div class="source-filters" role="group" aria-label="Filter invite codes by source or saved codes">
-        <button type="button" class="source-filter is-active" data-source="all" aria-pressed="true">All sources</button>
+      <p class="availability-filter-note">“已用尽”指带有明确日期的 0 剩余汇报；其他邀请码请直接复制到 Muse 内尝试。</p>
+      <div class="source-filters" role="group" aria-label="按来源或收藏筛选">
+        <button type="button" class="source-filter is-active" data-source="all" aria-pressed="true">全部来源</button>
+        <button type="button" class="source-filter" data-source="local" aria-pressed="false"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> 我提交的</button>
         <button type="button" class="source-filter" data-source="github" aria-pressed="false"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</button>
         <button type="button" class="source-filter" data-source="threads" aria-pressed="false"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads</button>
         <button type="button" class="source-filter" data-source="x" aria-pressed="false"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X (Twitter)</button>
         <button type="button" class="source-filter" data-source="facebook" aria-pressed="false"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook</button>
         <button type="button" class="source-filter" data-source="telegram" aria-pressed="false"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</button>
-        <button type="button" class="saved-filter" id="saved-filter" data-source="saved" aria-pressed="false" data-tooltip="Show bookmarked codes on this device. No login or cloud sync."><i class="fa-regular fa-bookmark" aria-hidden="true"></i> Saved <span class="saved-count" id="saved-count">0</span></button>
+        <button type="button" class="saved-filter" id="saved-filter" data-source="saved" aria-pressed="false" data-tooltip="查看当前浏览器收藏的邀请码（本地保存，无需登录）。"><i class="fa-regular fa-bookmark" aria-hidden="true"></i> 已收藏 <span class="saved-count" id="saved-count">0</span></button>
       </div>
-      <div class="cards-grid" id="code-grid" aria-live="off"><div class="loading-card">Loading community codes…</div></div>
-      <nav class="directory-pages" id="directory-pages" aria-label="Invite pages" hidden>
-        <button type="button" id="previous-page" aria-label="Previous page" aria-controls="code-grid">‹</button>
-        <select id="directory-page" aria-label="Choose page" aria-controls="code-grid"></select>
-        <button type="button" id="next-page" aria-label="Next page" aria-controls="code-grid">›</button>
+      <div class="cards-grid" id="code-grid" aria-live="off"><div class="loading-card">正在加载社区邀请码…</div></div>
+      <nav class="directory-pages" id="directory-pages" aria-label="邀请码分页" hidden>
+        <button type="button" id="previous-page" aria-label="上一页" aria-controls="code-grid">‹</button>
+        <select id="directory-page" aria-label="选择页码" aria-controls="code-grid"></select>
+        <button type="button" id="next-page" aria-label="下一页" aria-controls="code-grid">›</button>
       </nav>
-      <div class="directory-more" id="directory-more" hidden><button type="button" class="button button-outlined" id="load-more-codes" aria-controls="code-grid">Load more <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div>
-      <div class="empty-state" id="empty-state" hidden><div class="empty-symbol" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></div><h3 id="empty-title">No matching codes</h3><p id="empty-description">Try another search, get alerts when new codes arrive, or help the community by sharing your code.</p><div class="empty-actions"><a class="button button-primary" href="https://t.me/muse_invite_hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Get alerts on Telegram</a><a class="button button-outlined" href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" target="_blank" rel="noopener noreferrer">Share a code</a></div></div>
-      <p class="directory-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Community codes are not verified by Muse. 30/30 is an unconfirmed default for codes without an owner count report; real reports are dated and not live.</p>
+      <div class="directory-more" id="directory-more" hidden><button type="button" class="button button-outlined" id="load-more-codes" aria-controls="code-grid">加载更多 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div>
+      <div class="empty-state" id="empty-state" hidden><div class="empty-symbol" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></div><h3 id="empty-title">没有找到匹配的邀请码</h3><p id="empty-description">试试更换搜索词，或在上方直接输入分享你的邀请码。</p><div class="empty-actions"><a class="button button-primary" href="#quick-submit" data-contribute-trigger aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i> 提交邀请码</a></div></div>
+      <p class="directory-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 社区邀请码未经 Muse 官方实时验证；30/30 为无汇报时的默认上限展示，实际可用情况以官方兑换页面为准。</p>
       <p id="live-message" class="sr-only" role="status" aria-live="polite"></p>
     </section>
 
-
     <section class="help-section container" id="about" aria-labelledby="about-title">
-      <h2 class="about-title" id="about-title">About Muse Invite Hub</h2>
+      <h2 class="about-title" id="about-title">关于与使用说明</h2>
       <details class="help-disclosure">
-        <summary><span><i class="fa-regular fa-circle-question" aria-hidden="true"></i> How do invite codes work?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <summary><span><i class="fa-regular fa-circle-question" aria-hidden="true"></i> 如何使用与分享 Muse 邀请码？</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="help-content">
           <ol id="how-it-works">
-            <li>Copy a code from the directory above.</li>
-            <li>Open <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">Muse</a> and find the invite-code redemption option in Settings.</li>
-            <li>Enter the code in Muse and review the eligibility and reward terms there.</li>
+            <li>在上方邀请码列表中点击 <strong>复制邀请码</strong>（或直接点击 <strong>去兑换</strong> 打开官方邀请链接）。</li>
+            <li>登录 <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">Muse 官网</a> 或手机 App，进入「设置 (Settings) → 用量 (Usage) / 兑换邀请码 (Redeem invite code)」。</li>
+            <li>粘贴 6 位邀请码完成兑换（通常需在注册加入 Muse 后 48 小时内填写）。</li>
           </ol>
-          <p>Only Muse can confirm whether a code can be redeemed. Copying a code here does not redeem it or consume an invite.</p>
-          <div id="faq" aria-label="Frequently asked questions">
-            <h3>What is Muse Invite Hub?</h3>
-            <p>Muse Invite Hub is a free, open-source community directory to find, copy and share Muse invite codes. It is maintained independently by ePlus.DEV and is not an official Muse or Meta service.</p>
-            <h3>Does a listed invite code guarantee Muse access?</h3>
-            <p>No. Codes, feedback and remaining counts are community reports that may be outdated. Only Muse can confirm whether a code can be redeemed and what terms or rewards apply.</p>
-            <h3>How can I share or report a code?</h3>
-            <p>Use a public GitHub Issue to <a href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" target="_blank" rel="noopener noreferrer">share a code</a> or <a href="#codes">select a code and give feedback in its existing Issue</a>. If you already use our Telegram bot, send <code>/submit ABC123</code> or <code>/report ABC123 worked</code>; use <code>/status ABC123</code> to follow a listing or review. Telegram contributions require manual review. Maintainers review submissions before publication. Never share passwords or private tokens.</p>
+          <p>在本站复制邀请码不会消耗官方名额，最终是否可兑换以 Muse 官方判定为准。</p>
+          <div id="faq" aria-label="常见问题">
+            <h3>别人怎么把自己的邀请码放上来？</h3>
+            <p>直接在首页顶部的「输入并分享你的 Muse 邀请码」框中输入 6 位邀请码：点击「立即加入本机码池」可立即在本机页面展示并复制；点击「提交到全站共享池」会跳转到预填好的 GitHub 表单，提交后仓库自动化流程会在 1–2 分钟内自动校验去重并发布到全站。</p>
+            <h3>这个项目开源吗？</h3>
+            <p>完全开源（MIT 协议），源码托管在 <a href="https://github.com/paipiange2/musecode" target="_blank" rel="noopener noreferrer">paipiange2/musecode</a>，基于 <a href="https://github.com/ePlus-DEV/muse-invite-hub" target="_blank" rel="noopener noreferrer">ePlus-DEV/muse-invite-hub</a> 二次开发汉化并增强直接输入提交功能。</p>
           </div>
         </div>
       </details>
     </section>
   </main>
+
   <dialog id="contribute" class="contribute-dialog" aria-labelledby="contribute-title" aria-describedby="contribute-intro">
     <div class="contribute-dialog-head">
-      <div><p class="section-kicker">SHARE WITH THE COMMUNITY</p><h2 id="contribute-title">Choose how to contribute</h2></div>
-      <button class="contribute-dialog-close" type="button" data-contribute-close aria-label="Close contribution choices"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div><p class="section-kicker">社区互助共享</p><h2 id="contribute-title">输入并分享 Muse 邀请码</h2></div>
+      <button class="contribute-dialog-close" type="button" data-contribute-close aria-label="关闭提交弹窗"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div>
-    <p id="contribute-intro" class="contribute-dialog-intro">No coding needed. Choose a way to share a public code or help check an existing one.</p>
-    <div class="contribute-dialog-body">
-      <div class="contribute-dialog-options">
-        <a class="contribute-option contribute-option-telegram" href="https://t.me/muse_invite_hub_bot" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-telegram" aria-hidden="true"></i>
-          <span><strong>Telegram <small>Mobile-friendly</small></strong><span>Open the Muse Invite Hub bot directly to submit a public code or report feedback. No GitHub sign-in.</span><em>Open Telegram</em></span>
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
-        <a class="contribute-option" href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
-          <span><strong>GitHub form</strong><span>Share your own public code or a public Threads, X or Facebook source. GitHub sign-in required.</span><em>Open form</em></span>
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
-        <a class="contribute-option" data-contribute-feedback href="./#codes">
-          <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-          <span><strong>Give code feedback</strong><span>Choose a listed code; posting on its GitHub Issue requires sign-in, or use the Telegram bot.</span><em>Find a code</em></span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+    <p id="contribute-intro" class="contribute-dialog-intro">输入 6 位字母或数字的 Muse 邀请码：可立即添加到本机码池置顶复制，也可一键提交到 GitHub 全站共享池自动收录上线。</p>
+    <form class="submit-code-form" id="dialog-submit-form" data-submit-code-form novalidate>
+      <div class="submit-field-row">
+        <label class="submit-field">
+          <span>邀请码（必填，6 位字母/数字，可填多个用逗号或空格分隔）</span>
+          <input type="text" name="code" placeholder="例如：ABC123 或 ABC123, DEF456" autocomplete="off" spellcheck="false" maxlength="120" required>
+        </label>
       </div>
-      <div class="contribute-dialog-qr">
-        <img src="./assets/contribute-qr.svg" width="154" height="154" alt="QR code to open the contribution choices on muse.eplus.dev" loading="lazy">
-        <strong>Scan with your phone</strong>
-        <p>Opens this choice menu on your phone. Select Telegram to chat with our bot.</p>
+      <div class="submit-field-grid">
+        <label class="submit-field">
+          <span>剩余可用次数（可选，0–30）</span>
+          <input type="number" name="remaining" min="0" max="30" inputmode="numeric" placeholder="例如：18">
+        </label>
+        <label class="submit-field">
+          <span>分享者昵称 / 备注（可选）</span>
+          <input type="text" name="note" maxlength="120" placeholder="例如：刚领的新码，欢迎互助">
+        </label>
       </div>
+      <p class="submit-form-status" data-submit-status role="status" aria-live="polite"></p>
+      <div class="submit-form-actions">
+        <button type="button" class="button button-primary" data-submit-action="local"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 立即加入本机码池</button>
+        <button type="button" class="button button-outlined" data-submit-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> 提交到全站共享池（自动收录）</button>
+      </div>
+    </form>
+    <div class="contribute-dialog-links">
+      <a class="contribute-mini-link" href="https://github.com/paipiange2/musecode/issues/new?template=share-code.yml" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> 直接打开 GitHub 提交表单</a>
+      <a class="contribute-mini-link" data-contribute-feedback href="./#codes"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> 返回码池复制或反馈状态</a>
     </div>
-    <p class="contribute-dialog-safety"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Telegram requires your consent before publishing your public @username. Submissions require review; invite code validity is not guaranteed.</p>
-    <p class="contribute-dialog-channel"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Just want new-code alerts? <a href="https://t.me/muse_invite_hub" target="_blank" rel="noopener noreferrer">Join @muse_invite_hub on Telegram</a>.</p>
+    <p class="contribute-dialog-safety"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> 仅分享公开的 6 位邀请码，切勿输入密码、验证码或任何隐私凭证。提交到 GitHub 后由自动化流程校验去重并发布上线。</p>
   </dialog>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-main-row">
-        <a class="footer-brand" href="./"><span class="brand-icon brand-icon-small" aria-hidden="true"><img src="./assets/favicon.svg" width="30" height="30" alt=""></span> Muse Invite Hub</a>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="./countries/">Country map</a>
-          <a href="https://muse.ai/" target="_blank" rel="noopener noreferrer">Official Muse <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          <a href="https://github.com/ePlus-DEV/muse-invite-hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-          <a href="https://t.me/muse_invite_hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram channel</a>
-          <a href="https://github.com/ePlus-DEV/muse-invite-hub/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog">Contribute <i class="fa-solid fa-plus" aria-hidden="true"></i></a>
+        <a class="footer-brand" href="./"><span class="brand-icon brand-icon-small" aria-hidden="true"><img src="./assets/favicon.svg" width="30" height="30" alt=""></span> Muse 邀请码共享池</a>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="./countries/">支持地区</a>
+          <a href="https://muse.ai/" target="_blank" rel="noopener noreferrer">Muse 官网 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://github.com/paipiange2/musecode" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub 开源</a>
+          <a href="https://github.com/paipiange2/musecode/issues/new?template=share-code.yml" data-contribute-trigger aria-haspopup="dialog">提交邀请码 <i class="fa-solid fa-plus" aria-hidden="true"></i></a>
         </nav>
       </div>
-      <p class="footer-tagline">Small gestures. Bigger possibilities.</p>
+      <p class="footer-tagline">开源互助 · 分享让更多人体验 Muse AI</p>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 ePlus.DEV · Open source, community driven.</span>
-      <span>Independent project · Not affiliated with Meta or Muse.</span>
+      <span>MIT 开源项目 · 基于 <a href="https://github.com/ePlus-DEV/muse-invite-hub" target="_blank" rel="noopener noreferrer">ePlus-DEV/muse-invite-hub</a> 二次开发</span>
+      <span>独立社区项目 · 与 Meta / Muse 官方无隶属关系</span>
     </div>
   </footer>
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Top</span></button>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>顶部</span></button>
 </body>
 </html>

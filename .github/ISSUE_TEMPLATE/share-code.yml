@@ -1,76 +1,56 @@
-name: "✦ Share a Muse invite code"
-description: "Share a public code, or contribute through Telegram without GitHub."
+name: "✦ 分享 Muse 邀请码"
+description: "提交你的 Muse 邀请码到全站共享池，自动校验去重并上线。"
 title: "[Invite] "
+labels: ["invite-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        **New codes only.** Check [existing codes](https://muse.eplus.dev/#codes) first. For a listed code, leave feedback on its page instead of creating another Issue.
+        **仅限新邀请码。** 请先在 [Muse 邀请码共享池](https://paipiange2.github.io/musecode/#codes) 搜索确认未被收录。
 
-        **Prefer Telegram?** [Open @muse_invite_hub_bot](https://t.me/muse_invite_hub_bot) to submit a code or report feedback without GitHub sign-in.
-
-        📣 New-code alerts on Telegram: [@muse_invite_hub](https://t.me/muse_invite_hub)
-
-        Using GitHub? Share 1–10 codes (6 letters or digits each). For a code found on social media, prefer the original public post link when available. Without a usable reference, your GitHub profile is credited as reporter only and a maintainer reviews the submission. Issues are public. Share only codes you are allowed to publish; never include passwords, OTPs or private data.
+        提交后仓库自动化流程会自动校验 6 位格式（A–Z、0–9）并去重收录到在线站点。请勿填写密码、验证码或任何隐私凭证。
   - type: textarea
     id: invite_code
     attributes:
-      label: Invite code
-      description: "Enter 1–10 unique 6-character codes (A–Z, 0–9), separated by commas, spaces or lines. If pasting a referral message, use one 'Code: ABC123' or 'Código: ABC123' line."
+      label: 邀请码
+      description: "输入 1–10 个 6 位字母/数字邀请码（A–Z、0–9，无短横线），多个码可用逗号、空格或换行分隔。"
       placeholder: "ABC123, DEF456"
     validations:
       required: true
   - type: dropdown
     id: code_source
     attributes:
-      label: Code source
-      description: "Choose where the code came from. For Telegram submissions, prefer the bot above; Telegram sources entered here require manual review."
+      label: 邀请码来源
+      description: "选择该邀请码的来源。"
       options:
-        - GitHub (my own code)
-        - Threads (public code I found)
-        - X (Twitter) (public code I found)
-        - Facebook (public code I found)
-        - Telegram (community code shared through bot)
+        - GitHub（我自己的邀请码）
+        - Threads（公开帖子）
+        - X (Twitter)（公开帖子）
+        - Facebook（公开帖子）
+        - 其他公开社区
     validations:
       required: true
   - type: input
-    id: social_url
-    attributes:
-      label: Social post or profile URL (optional)
-      description: "Prefer the original public post. Leave blank if unavailable. Missing, invalid or mismatched references fall back to GitHub reporter attribution for review, not verified ownership."
-      placeholder: "https://x.com/username/status/123456789..."
-    validations:
-      required: false
-  - type: input
-    id: source_url
-    attributes:
-      label: Public confirmation or context (optional)
-      description: "Optional supporting public link for your own GitHub code. For social sources, use the field above."
-      placeholder: "https://..."
-    validations:
-      required: false
-  - type: input
     id: remaining
     attributes:
-      label: Remaining invites (optional; self-reported)
-      description: "For your own GitHub codes only: enter actual remaining invites (0–30). For multiple new codes, enter one number per code in the same order, separated by commas (e.g. 17, 30). Leave blank if unknown. Never enter a shared total."
-      placeholder: "e.g. 17 or 17, 30"
+      label: 剩余可用次数（可选，0–30）
+      description: "如知道 Muse 页面显示的剩余次数可填写（0–30 的整数），不清楚请留空。"
+      placeholder: "例如：18"
+    validations:
+      required: false
+  - type: input
+    id: social_url
+    attributes:
+      label: 公开来源链接（可选）
+      description: "如果来自 Threads / X / Facebook 等公开平台，可附上原帖链接，没有请留空。"
+      placeholder: "https://x.com/username/status/..."
     validations:
       required: false
   - type: textarea
     id: notes
     attributes:
-      label: Notes (optional)
-      description: "Any useful context; do not promise rewards."
+      label: 备注说明（可选）
+      description: "可填写地区、分享说明等非敏感信息（不超过 180 字）。"
+      placeholder: "例如：刚注册的新码，欢迎互助"
     validations:
       required: false
-  - type: checkboxes
-    id: consent
-    attributes:
-      label: Contributor checklist
-      description: "Optional for GitHub (my own code) without a social link. For other sources, check both statements if accurate."
-      options:
-        - label: "I am authorized to share this code publicly; I understand this Issue is public."
-          required: false
-        - label: "This code is not a password, 2FA code, session token or private credential."
-          required: false
